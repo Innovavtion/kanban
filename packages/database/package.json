@@ -1,0 +1,30 @@
+{
+    "name": "@packages/database",
+    "main": "./index.ts",
+    "module": "./index.ts",
+    "types": "./index.ts",
+    "type": "module",
+    "scripts": {
+        "db:generate": "npx drizzle-kit generate",
+        "db:migration": "npx drizzle-kit migrate",
+        "db:reset": "npx tsx schema/reset.ts",
+        "db:seed": "npx tsx seeds/index.ts",
+        "db:studio": "npx drizzle-kit studio"
+    },
+    "dependencies": {
+        "bcrypt": "^6.0.0",
+        "dotenv": "^16.5.0",
+        "drizzle-orm": "^0.43.1",
+        "drizzle-seed": "^0.3.1",
+        "pg": "^8.16.0"
+    },
+    "devDependencies": {
+        "@faker-js/faker": "^9.8.0",
+        "@types/bcrypt": "^5.0.2",
+        "@types/pg": "^8.15.2",
+        "drizzle-kit": "^0.31.1",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.19.4",
+        "typescript": "^5.8.3"
+    }
+}

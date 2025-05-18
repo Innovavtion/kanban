@@ -9,7 +9,7 @@
 
 **Server**: TypeScript, Nest, SocketIo, TypeORM, TypeORM Migrations, Bruno, Swager
 
-**Deploying**: Docker, Postgres, Node, Npm, Turbo, WebSockets
+**Deploying**: Docker, Postgres, Node, Npm, Turborepo, WebSockets
 
 ## Functional
 

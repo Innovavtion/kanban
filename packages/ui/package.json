@@ -1,0 +1,7 @@
+{
+    "name": "@packages/ui",
+    "main": "./index.ts",
+    "module": "./index.ts",
+    "types": "./index.ts",
+    "type": "module"
+}

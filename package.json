@@ -2,7 +2,7 @@
     "name": "kanban",
     "type": "module",
     "workspaces": [
-        "apps/*",
+        "services/*",
         "packages/*"
     ],
     "scripts": {
