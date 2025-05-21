@@ -3,7 +3,7 @@ services:
     container_name: kanban_client
     build:
       context: .
-      dockerfile: ./services/frontend/Dockerfile
+      dockerfile: ./services/client/Dockerfile
     depends_on:
       - server
     restart: always
@@ -15,7 +15,7 @@ services:
     container_name: kanban_server
     build:
       context: .
-      dockerfile: ./services/backend/Dockerfile
+      dockerfile: ./services/server/Dockerfile
     depends_on:
       - db
     restart: always

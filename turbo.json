@@ -1,11 +1,12 @@
 {
     "$schema": "https://turbo.build/schema.json",
-    "globalDotEnv": [".env"],
-    "pipeline": {
+    "globalEnv": [".env"],
+    "tasks": {
         "dev": {
             "cache": false,
             "persistent": true,
-            "dotEnv": [".env.development.local", ".env.development", ".env.local", ".env"]
+            "env": [".env.development.local", ".env.development", ".env.local", ".env"],
+            "inputs": [".env", ".env.development"]
         },
         "lint": {
             "dependsOn": ["^lint"]
@@ -13,7 +14,7 @@
         "build": {
             "dependsOn": ["^build"],
             "outputs": ["dist/**"],
-            "dotEnv": [".env.production.local", ".env.production", ".env.local", ".env"]
+            "env": [".env.production.local", ".env.production", ".env.local", ".env"]
         },
         "deploy": {
             "dependsOn": ["build", "lint"]

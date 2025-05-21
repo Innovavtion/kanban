@@ -1,5 +1,5 @@
 import "dotenv/config";
-import * as schema from "./schema.ts";
+import * as schema from "../schema/schema.ts";
 
 import { drizzle } from "drizzle-orm/node-postgres";
 import { reset } from "drizzle-seed";
