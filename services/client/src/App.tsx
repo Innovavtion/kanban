@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./routers";
 
-import { MantineProvider, createTheme, Button } from "@mantine/core";
+import { MantineProvider, createTheme } from "@mantine/core";
 
 import "@mantine/core/styles.css";
 import "./App.css";
@@ -10,23 +11,9 @@ const theme = createTheme({
 });
 
 export default function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <>
-      <MantineProvider theme={theme} defaultColorScheme="light">
-        <div>Hello World</div>
-        <div>{count}</div>
-        <Button
-          variant="filled"
-          color="indigo"
-          size="xs"
-          radius="xl"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          count
-        </Button>
-      </MantineProvider>
-    </>
+    <MantineProvider theme={theme} defaultColorScheme="dark">
+      <RouterProvider router={router} />
+    </MantineProvider>
   );
 }

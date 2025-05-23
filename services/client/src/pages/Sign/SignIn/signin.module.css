@@ -1,0 +1,37 @@
+.Center {
+  height: 100vh;
+}
+
+.Form {
+  width: 400px;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+
+  & :global(.mantine-Fieldset-legend) {
+    font-size: 25px;
+    font-weight: 500;
+    text-align: center;
+    padding-bottom: 5px;
+  }
+
+  & :global(.mantine-TextInput-root) {
+    padding-bottom: 15px;
+  }
+
+  & :global(.mantine-PasswordInput-root) {
+    padding-bottom: 15px;
+  }
+
+  & :global(.mantine-TextInput-error) {
+    position: absolute;
+    font-size: 12px;
+  }
+
+  & :global(.mantine-PasswordInput-error) {
+    position: absolute;
+    font-size: 12px;
+  }
+}
+
+.Link {
+  text-decoration: none;
+}

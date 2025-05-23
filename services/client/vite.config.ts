@@ -8,4 +8,10 @@ export default defineConfig({
   server: {
     port: parseInt(process.env.CLIENT_PORT!),
   },
+  resolve: {
+    alias: {
+      // Фикс проблемы лагов при загрузке страницы в дев режиме
+      "@tabler/icons-react": "@tabler/icons-react/dist/esm/icons/index.mjs",
+    },
+  },
 });
