@@ -1,0 +1,152 @@
+import MenuUserAvatar from "../../components/MenuUserAvatar";
+import {
+  ActionIcon,
+  AppShell,
+  BackgroundImage,
+  Box,
+  Burger,
+  Button,
+  Card,
+  Divider,
+  Flex,
+  Group,
+  ScrollArea,
+  SimpleGrid,
+  Text,
+} from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import {
+  IconDots,
+  IconLayout2Filled,
+  IconLock,
+  IconPlus,
+  IconUsersPlus,
+} from "@tabler/icons-react";
+
+const ArrayListWrapper = [
+  {
+    nameListWrapper: "Нужно сделать",
+  },
+  {
+    nameListWrapper: "В процессе",
+  },
+  {
+    nameListWrapper: "В процессе",
+  },
+  {
+    nameListWrapper: "В процессе",
+  },
+  {
+    nameListWrapper: "Готово",
+  },
+];
+
+export default function Board() {
+  const [opened, { toggle }] = useDisclosure();
+
+  return (
+    <AppShell
+      header={{ height: 70 }}
+      navbar={{
+        width: 300,
+        breakpoint: "sm",
+        collapsed: { desktop: true, mobile: !opened },
+      }}
+    >
+      <AppShell.Header>
+        <Group h="100%" justify="space-between" px="md">
+          <Group visibleFrom="sm" justify="space-between" style={{ flex: 1 }}>
+            <Button
+              variant="subtle"
+              leftSection={<IconLayout2Filled size={37} />}
+              component="a"
+              href="/boards"
+            >
+              <Text
+                size="30px"
+                fw={700}
+                variant="gradient"
+                gradient={{ from: "blue", to: "cyan", deg: 90 }}
+              >
+                KANBAN
+              </Text>
+            </Button>
+            <MenuUserAvatar />
+          </Group>
+
+          <Group hiddenFrom="sm" justify="space-between" style={{ flex: 1 }}>
+            <Burger opened={opened} onClick={toggle} size="sm" />
+            <MenuUserAvatar />
+          </Group>
+        </Group>
+      </AppShell.Header>
+
+      <AppShell.Navbar py="md" px={4}>
+        Burger menu
+      </AppShell.Navbar>
+
+      <AppShell.Main>
+        <Box h="50px" w="100%" p="7px">
+          <Group justify="space-between">
+            <Group>
+              <Button variant="subtle">
+                <Text size="20px" fw={700}>
+                  Название Проекта
+                </Text>
+              </Button>
+            </Group>
+            <Group gap="7px">
+              <Button variant="default" leftSection={<IconUsersPlus />}>
+                Поделиться
+              </Button>
+              <ActionIcon variant="default" size="36px">
+                <IconLock size="20px" />
+              </ActionIcon>
+              <ActionIcon variant="default" size="36px">
+                <IconDots size="19px" />
+              </ActionIcon>
+            </Group>
+          </Group>
+        </Box>
+        <Divider />
+        <Box h="calc(100vh - 121px)">
+          <BackgroundImage
+            w="100%"
+            h="100%"
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-8.png"
+          >
+            <ScrollArea
+              h="100%"
+              w="100%"
+              scrollbarSize={15}
+              scrollHideDelay={0}
+              scrollbars="x"
+              type="always"
+            >
+              <Flex w="100%" gap="5px" p="5px" wrap="initial">
+                {ArrayListWrapper.map((item, index) => (
+                  <Card key={index} miw="275px">
+                    <Group justify="space-between">
+                      <Text fw={500}>{item.nameListWrapper}</Text>
+                      <ActionIcon variant="default" size="27px">
+                        <IconDots size="19px" />
+                      </ActionIcon>
+                    </Group>
+
+                    <Button
+                      variant="subtle"
+                      leftSection={<IconPlus />}
+                      mt="7px"
+                    >
+                      Создать карточку
+                    </Button>
+                  </Card>
+                ))}
+              </Flex>
+            </ScrollArea>
+          </BackgroundImage>
+        </Box>
+      </AppShell.Main>
+    </AppShell>
+  );
+}
