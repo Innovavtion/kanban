@@ -3,15 +3,16 @@ import {
   ActionIcon,
   AppShell,
   BackgroundImage,
+  Badge,
   Box,
   Burger,
   Button,
   Card,
+  Checkbox,
   Divider,
   Flex,
   Group,
   ScrollArea,
-  SimpleGrid,
   Text,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
@@ -26,18 +27,40 @@ import {
 const ArrayListWrapper = [
   {
     nameListWrapper: "Нужно сделать",
+    tasks: [
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+    ],
   },
   {
     nameListWrapper: "В процессе",
+    tasks: [{ text: "Текущая задач" }, { text: "Текущая задач" }],
   },
   {
     nameListWrapper: "В процессе",
+    tasks: [{ text: "Текущая задач" }],
   },
   {
     nameListWrapper: "В процессе",
+    tasks: [
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+    ],
   },
   {
     nameListWrapper: "Готово",
+    tasks: [{ text: "Текущая задач" }],
   },
 ];
 
@@ -108,7 +131,9 @@ export default function Board() {
             </Group>
           </Group>
         </Box>
+
         <Divider />
+
         <Box h="calc(100vh - 121px)">
           <BackgroundImage
             w="100%"
@@ -123,15 +148,58 @@ export default function Board() {
               scrollbars="x"
               type="always"
             >
-              <Flex w="100%" gap="5px" p="5px" wrap="initial">
+              <Flex
+                w="100%"
+                gap="10px"
+                p="5px"
+                wrap="initial"
+                align="self-start"
+              >
                 {ArrayListWrapper.map((item, index) => (
-                  <Card key={index} miw="275px">
+                  <Card key={index} miw="275px" shadow="sm">
                     <Group justify="space-between">
                       <Text fw={500}>{item.nameListWrapper}</Text>
                       <ActionIcon variant="default" size="27px">
                         <IconDots size="19px" />
                       </ActionIcon>
                     </Group>
+
+                    <Flex direction="column" mt={10}>
+                      <ScrollArea
+                        h="100%"
+                        scrollbarSize={5}
+                        scrollHideDelay={0}
+                        pr="7px"
+                        style={{ width: "calc(100% + 7px)" }}
+                        type="always"
+                      >
+                        <Box mah="575px">
+                          {item.tasks?.map((task, index) => (
+                            <Card
+                              key={index}
+                              shadow="sm"
+                              withBorder
+                              style={{ cursor: "pointer" }}
+                              mb={7}
+                            >
+                              <Card.Section h="35px" bg="orange" />
+                              <Group justify="flex-start" mt="10px" gap="3px">
+                                <Badge color="orange" size="xs">
+                                  JavaScript
+                                </Badge>
+                                <Badge color="blue" size="xs">
+                                  React
+                                </Badge>
+                              </Group>
+                              <Group mt="7.57px" gap={7.57}>
+                                <Checkbox radius="xl" variant="outline" />
+                                <Text>{task.text}</Text>
+                              </Group>
+                            </Card>
+                          ))}
+                        </Box>
+                      </ScrollArea>
+                    </Flex>
 
                     <Button
                       variant="subtle"

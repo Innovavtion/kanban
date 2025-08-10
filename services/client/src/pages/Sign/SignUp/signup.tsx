@@ -32,11 +32,13 @@ export default function SignUp() {
       confirmPassword: "",
     },
     validate: {
+      firstName: (value) => (value.length > 2 ? null : "Write First Name"),
+      lastName: (value) => (value.length > 2 ? null : "Write Last Name"),
       email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
       password: (value) =>
         /^\S+@\S+$/.test(value) ? null : "Invalid password",
       confirmPassword: (value, values) =>
-        value !== values.password ? "Password did not match" : null,
+        value !== values.password ? null : "Password did not match",
     },
   });
 
