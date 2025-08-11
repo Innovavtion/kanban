@@ -60,7 +60,11 @@ const ArrayListWrapper = [
   },
   {
     nameListWrapper: "Готово",
-    tasks: [{ text: "Текущая задач" }],
+    tasks: [
+      {
+        text: "Текущая задач, которую выполнили",
+      },
+    ],
   },
 ];
 
@@ -109,39 +113,45 @@ export default function Board() {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Box h="50px" w="100%" p="7px">
-          <Group justify="space-between">
-            <Group>
-              <Button variant="subtle">
-                <Text size="20px" fw={700}>
-                  Название Проекта
-                </Text>
-              </Button>
-            </Group>
-            <Group gap="7px">
-              <Button variant="default" leftSection={<IconUsersPlus />}>
-                Поделиться
-              </Button>
-              <ActionIcon variant="default" size="36px">
-                <IconLock size="20px" />
-              </ActionIcon>
-              <ActionIcon variant="default" size="36px">
-                <IconDots size="19px" />
-              </ActionIcon>
-            </Group>
-          </Group>
-        </Box>
-
-        <Divider />
-
-        <Box h="calc(100vh - 121px)">
+        <Box h="calc(100vh - 70px)">
           <BackgroundImage
             w="100%"
             h="100%"
-            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-8.png"
+            src="https://images.wallpaperscraft.com/image/single/vacation_summer_warm_85679_3840x2160.jpg"
           >
+            <Box
+              h="50px"
+              w="100%"
+              p="7px"
+              style={{
+                background: "rgba(255, 255, 255, 0.15)",
+                backdropFilter: "blur(7px)",
+              }}
+            >
+              <Group justify="space-between">
+                <Group>
+                  <Button variant="transparent" color="white">
+                    <Text size="20px" fw={700}>
+                      Название Проекта
+                    </Text>
+                  </Button>
+                </Group>
+                <Group gap="7px">
+                  <Button variant="default" leftSection={<IconUsersPlus />}>
+                    Поделиться
+                  </Button>
+                  <ActionIcon variant="default" size="36px">
+                    <IconLock size="20px" />
+                  </ActionIcon>
+                  <ActionIcon variant="default" size="36px">
+                    <IconDots size="19px" />
+                  </ActionIcon>
+                </Group>
+              </Group>
+            </Box>
+
             <ScrollArea
-              h="100%"
+              h="calc(100vh - 120px)"
               w="100%"
               scrollbarSize={15}
               scrollHideDelay={0}
@@ -156,7 +166,7 @@ export default function Board() {
                 align="self-start"
               >
                 {ArrayListWrapper.map((item, index) => (
-                  <Card key={index} miw="275px" shadow="sm">
+                  <Card key={index} miw="275px" maw="275px" shadow="sm">
                     <Group justify="space-between">
                       <Text fw={500}>{item.nameListWrapper}</Text>
                       <ActionIcon variant="default" size="27px">
@@ -191,10 +201,14 @@ export default function Board() {
                                   React
                                 </Badge>
                               </Group>
-                              <Group mt="7.57px" gap={7.57}>
-                                <Checkbox radius="xl" variant="outline" />
-                                <Text>{task.text}</Text>
-                              </Group>
+                              <Flex mt="7.57px" gap={7.57} align="flex-start">
+                                <Checkbox
+                                  radius="xl"
+                                  variant="outline"
+                                  mt="2.7px"
+                                />
+                                <Text maw="180px">{task.text}</Text>
+                              </Flex>
                             </Card>
                           ))}
                         </Box>
@@ -210,6 +224,14 @@ export default function Board() {
                     </Button>
                   </Card>
                 ))}
+                <Button
+                  variant="default"
+                  miw="275px"
+                  maw="275px"
+                  leftSection={<IconPlus />}
+                >
+                  Добавить еще одну колонку
+                </Button>
               </Flex>
             </ScrollArea>
           </BackgroundImage>
