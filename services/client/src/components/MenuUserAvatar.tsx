@@ -16,7 +16,6 @@ import {
   useMantineColorScheme,
   useComputedColorScheme,
   Indicator,
-  Button,
   Divider,
   Flex,
 } from "@mantine/core";
@@ -58,10 +57,10 @@ export default function MenuUserAvatar() {
   const { toggle } = useFullscreen();
 
   return (
-    <Menu position="bottom-end">
+    <Menu position="bottom-end" offset={0}>
       <Menu.Target>
         <UserButton
-          image="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-8.png"
+          image="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
           name="Nikita Devw"
           email="nikitadevw@gmail.com"
         />
@@ -71,7 +70,7 @@ export default function MenuUserAvatar() {
         <Menu.Item>
           <Group>
             <Avatar
-              src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-8.png"
+              src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
               radius="xl"
             />
             <Flex direction="column">

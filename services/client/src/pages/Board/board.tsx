@@ -1,7 +1,9 @@
+import MenuBoard from "../../components/MenuBoard";
 import MenuUserAvatar from "../../components/MenuUserAvatar";
 import {
   ActionIcon,
   AppShell,
+  Avatar,
   BackgroundImage,
   Badge,
   Box,
@@ -137,15 +139,30 @@ export default function Board() {
                   </Button>
                 </Group>
                 <Group gap="7px">
+                  <Avatar.Group>
+                    <Avatar
+                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                      radius="xl"
+                      size="35px"
+                      bd="none"
+                    />
+                    <Avatar
+                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-7.png"
+                      radius="xl"
+                      size="35px"
+                      bd="none"
+                    />
+                    <Avatar size="35px" bd="none">
+                      +3
+                    </Avatar>
+                  </Avatar.Group>
                   <Button variant="default" leftSection={<IconUsersPlus />}>
                     Поделиться
                   </Button>
                   <ActionIcon variant="default" size="36px">
                     <IconLock size="20px" />
                   </ActionIcon>
-                  <ActionIcon variant="default" size="36px">
-                    <IconDots size="19px" />
-                  </ActionIcon>
+                  <MenuBoard />
                 </Group>
               </Group>
             </Box>
