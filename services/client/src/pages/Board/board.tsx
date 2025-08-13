@@ -1,3 +1,4 @@
+import MenuList from "../../components/MenuList";
 import MenuBoard from "../../components/MenuBoard";
 import MenuUserAvatar from "../../components/MenuUserAvatar";
 import {
@@ -11,15 +12,15 @@ import {
   Button,
   Card,
   Checkbox,
-  Divider,
   Flex,
   Group,
   ScrollArea,
   Text,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import styles from "./board.module.css";
 import {
-  IconDots,
+  IconEdit,
   IconLayout2Filled,
   IconLock,
   IconPlus,
@@ -138,7 +139,7 @@ export default function Board() {
                     </Text>
                   </Button>
                 </Group>
-                <Group gap="7px">
+                <Group visibleFrom="sm" gap="7px">
                   <Avatar.Group>
                     <Avatar
                       src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
@@ -164,6 +165,9 @@ export default function Board() {
                   </ActionIcon>
                   <MenuBoard />
                 </Group>
+                <Group hiddenFrom="sm" gap="7px">
+                  <MenuBoard />
+                </Group>
               </Group>
             </Box>
 
@@ -186,9 +190,7 @@ export default function Board() {
                   <Card key={index} miw="275px" maw="275px" shadow="sm">
                     <Group justify="space-between">
                       <Text fw={500}>{item.nameListWrapper}</Text>
-                      <ActionIcon variant="default" size="27px">
-                        <IconDots size="19px" />
-                      </ActionIcon>
+                      <MenuList />
                     </Group>
 
                     <Flex direction="column" mt={10}>
@@ -196,6 +198,7 @@ export default function Board() {
                         h="100%"
                         scrollbarSize={5}
                         scrollHideDelay={0}
+                        scrollbars="y"
                         pr="7px"
                         style={{ width: "calc(100% + 7px)" }}
                         type="always"
@@ -209,7 +212,22 @@ export default function Board() {
                               style={{ cursor: "pointer" }}
                               mb={7}
                             >
-                              <Card.Section h="35px" bg="orange" />
+                              <Card.Section
+                                h="35px"
+                                bg="orange"
+                                className={styles.CardSection}
+                              >
+                                <Flex justify="flex-end" p="5px">
+                                  <ActionIcon
+                                    variant="default"
+                                    size="27px"
+                                    radius="xl"
+                                    color="white"
+                                  >
+                                    <IconEdit size="15.5px" />
+                                  </ActionIcon>
+                                </Flex>
+                              </Card.Section>
                               <Group justify="flex-start" mt="10px" gap="3px">
                                 <Badge color="orange" size="xs">
                                   JavaScript

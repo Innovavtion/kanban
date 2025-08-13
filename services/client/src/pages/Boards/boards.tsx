@@ -1,13 +1,9 @@
 import {
   IconBolt,
-  IconCameraSelfie,
-  IconCirclePlus,
   IconClockHour3,
   IconLayout2Filled,
   IconLayoutCardsFilled,
-  IconPhoto,
   IconPlus,
-  IconPrinter,
   IconSettings,
   IconSquarePlus,
   IconTemplate,
@@ -22,20 +18,17 @@ import {
   AppShell,
   Avatar,
   Badge,
-  Box,
   Burger,
   Button,
   Card,
   Center,
   Divider,
   Flex,
-  Grid,
   Group,
   Image,
   Pagination,
   ScrollArea,
   SimpleGrid,
-  Stack,
   Text,
   Tooltip,
 } from "@mantine/core";
@@ -210,7 +203,7 @@ export default function Boards() {
                     <Accordion.Control
                       icon={
                         <Avatar
-                          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-8.png"
+                          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
                           radius="xl"
                         />
                       }
@@ -310,7 +303,7 @@ export default function Boards() {
                 <Group justify="space-between" my="7px">
                   <Group justify="flex-start">
                     <Avatar
-                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-8.png"
+                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
                       radius="xl"
                     />
                     <Text fw={500} size="lg">

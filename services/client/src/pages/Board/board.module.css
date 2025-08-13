@@ -1,0 +1,9 @@
+.CardSection {
+  & :global(.mantine-Flex-root) {
+    visibility: hidden;
+  }
+
+  &:hover :global(.mantine-Flex-root) {
+    visibility: visible;
+  }
+}
