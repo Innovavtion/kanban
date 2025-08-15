@@ -38,10 +38,11 @@ const UserButton = forwardRef<HTMLButtonElement, UserButtonProps>(
         borderRadius: "var(--mantine-radius-sm)",
       }}
       {...others}
+      p={0}
     >
       <Group>
         <Indicator size={15} withBorder processing>
-          <Avatar src={image} radius="xl" />
+          <Avatar src={image} radius="xl" size="30px" />
         </Indicator>
       </Group>
     </UnstyledButton>
@@ -57,7 +58,7 @@ export default function MenuUserAvatar() {
   const { toggle } = useFullscreen();
 
   return (
-    <Menu position="bottom-end" offset={0}>
+    <Menu position="bottom-end">
       <Menu.Target>
         <UserButton
           image="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"

@@ -123,7 +123,7 @@ export default function Boards() {
 
   return (
     <AppShell
-      header={{ height: 70 }}
+      header={{ height: 50 }}
       navbar={{
         width: 300,
         breakpoint: "sm",
@@ -133,15 +133,16 @@ export default function Boards() {
     >
       <AppShell.Header>
         <Group h="100%" justify="space-between" px="md">
-          <Group visibleFrom="sm" justify="space-between" style={{ flex: 1 }}>
+          <Group visibleFrom="sm" flex="1" justify="space-between">
             <Button
               variant="subtle"
-              leftSection={<IconLayout2Filled size={37} />}
+              leftSection={<IconLayout2Filled size={25} />}
               component="a"
               href="/boards"
+              px="5px"
             >
               <Text
-                size="30px"
+                size="15px"
                 fw={700}
                 variant="gradient"
                 gradient={{ from: "blue", to: "cyan", deg: 90 }}
@@ -164,32 +165,18 @@ export default function Boards() {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Flex justify="flex-start" h="calc(100vh - 110px)">
+        <Flex justify="flex-start" h="calc(100vh - 90px)">
           <Flex direction="column" gap="7px" maw="275px" w="100%">
-            <Button
-              variant="default"
-              h="50px"
-              color="gray"
-              leftSection={<IconBolt />}
-              style={{ border: "none" }}
-            >
+            <Button variant="default" h="50px" leftSection={<IconBolt />}>
               Главная страница
             </Button>
-            <Button
-              variant="default"
-              h="50px"
-              color="gray"
-              leftSection={<IconTemplate />}
-              style={{ border: "none" }}
-            >
+            <Button variant="default" h="50px" leftSection={<IconTemplate />}>
               Шаблоны
             </Button>
             <Button
               variant="default"
               h="50px"
-              color="gray"
               leftSection={<IconLayoutCardsFilled />}
-              style={{ border: "none" }}
             >
               Доски
             </Button>

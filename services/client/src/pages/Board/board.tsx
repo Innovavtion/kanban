@@ -14,6 +14,7 @@ import {
   Checkbox,
   Flex,
   Group,
+  NavLink,
   ScrollArea,
   Text,
 } from "@mantine/core";
@@ -62,6 +63,16 @@ const ArrayListWrapper = [
     ],
   },
   {
+    nameListWrapper: "В процессе",
+    tasks: [
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+      { text: "Текущая задач" },
+    ],
+  },
+  {
     nameListWrapper: "Готово",
     tasks: [
       {
@@ -76,7 +87,7 @@ export default function Board() {
 
   return (
     <AppShell
-      header={{ height: 70 }}
+      header={{ height: 50 }}
       navbar={{
         width: 300,
         breakpoint: "sm",
@@ -85,15 +96,16 @@ export default function Board() {
     >
       <AppShell.Header>
         <Group h="100%" justify="space-between" px="md">
-          <Group visibleFrom="sm" justify="space-between" style={{ flex: 1 }}>
+          <Group visibleFrom="sm" flex="1" justify="space-between">
             <Button
               variant="subtle"
-              leftSection={<IconLayout2Filled size={37} />}
+              leftSection={<IconLayout2Filled size={25} />}
               component="a"
               href="/boards"
+              px="5px"
             >
               <Text
-                size="30px"
+                size="15px"
                 fw={700}
                 variant="gradient"
                 gradient={{ from: "blue", to: "cyan", deg: 90 }}
@@ -104,7 +116,7 @@ export default function Board() {
             <MenuUserAvatar />
           </Group>
 
-          <Group hiddenFrom="sm" justify="space-between" style={{ flex: 1 }}>
+          <Group hiddenFrom="sm" flex="1" justify="space-between">
             <Burger opened={opened} onClick={toggle} size="sm" />
             <MenuUserAvatar />
           </Group>
@@ -116,7 +128,7 @@ export default function Board() {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Box h="calc(100vh - 70px)">
+        <Box h="calc(100vh - 50px)">
           <BackgroundImage
             w="100%"
             h="100%"
@@ -172,7 +184,7 @@ export default function Board() {
             </Box>
 
             <ScrollArea
-              h="calc(100vh - 120px)"
+              h="calc(100vh - 100px)"
               w="100%"
               scrollbarSize={15}
               scrollHideDelay={0}
@@ -187,7 +199,13 @@ export default function Board() {
                 align="self-start"
               >
                 {ArrayListWrapper.map((item, index) => (
-                  <Card key={index} miw="275px" maw="275px" shadow="sm">
+                  <Card
+                    key={index}
+                    miw="275px"
+                    maw="275px"
+                    shadow="sm"
+                    radius="md"
+                  >
                     <Group justify="space-between">
                       <Text fw={500}>{item.nameListWrapper}</Text>
                       <MenuList />
@@ -203,7 +221,7 @@ export default function Board() {
                         style={{ width: "calc(100% + 7px)" }}
                         type="always"
                       >
-                        <Box mah="575px">
+                        <Box mah="calc(100vh - 235px)">
                           {item.tasks?.map((task, index) => (
                             <Card
                               key={index}
@@ -211,6 +229,7 @@ export default function Board() {
                               withBorder
                               style={{ cursor: "pointer" }}
                               mb={7}
+                              radius="md"
                             >
                               <Card.Section
                                 h="35px"
@@ -264,6 +283,7 @@ export default function Board() {
                   miw="275px"
                   maw="275px"
                   leftSection={<IconPlus />}
+                  radius="md"
                 >
                   Добавить еще одну колонку
                 </Button>
