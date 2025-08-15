@@ -166,20 +166,30 @@ export default function Boards() {
       <AppShell.Main>
         <Flex justify="flex-start" h="calc(100vh - 110px)">
           <Flex direction="column" gap="7px" maw="275px" w="100%">
-            <Button variant="default" color="gray" leftSection={<IconBolt />}>
+            <Button
+              variant="default"
+              h="50px"
+              color="gray"
+              leftSection={<IconBolt />}
+              style={{ border: "none" }}
+            >
               Главная страница
             </Button>
             <Button
               variant="default"
+              h="50px"
               color="gray"
               leftSection={<IconTemplate />}
+              style={{ border: "none" }}
             >
               Шаблоны
             </Button>
             <Button
               variant="default"
+              h="50px"
               color="gray"
               leftSection={<IconLayoutCardsFilled />}
+              style={{ border: "none" }}
             >
               Доски
             </Button>
@@ -196,7 +206,13 @@ export default function Boards() {
               </ActionIcon>
             </Group>
 
-            <ScrollArea h="100%" scrollbarSize={5} scrollHideDelay={0} pr="5px">
+            <ScrollArea
+              h="100%"
+              scrollbarSize={5}
+              scrollHideDelay={0}
+              pr="7px"
+              style={{ width: "calc(100% + 7px)" }}
+            >
               <Accordion variant="separated">
                 {ArrayWorkSpace.map((item, index) => (
                   <Accordion.Item value={`${index}`}>
