@@ -14,7 +14,6 @@ import {
   Checkbox,
   Flex,
   Group,
-  NavLink,
   ScrollArea,
   Text,
 } from "@mantine/core";
@@ -129,11 +128,7 @@ export default function Board() {
 
       <AppShell.Main>
         <Box h="calc(100vh - 50px)">
-          <BackgroundImage
-            w="100%"
-            h="100%"
-            src="https://images.wallpaperscraft.com/image/single/vacation_summer_warm_85679_3840x2160.jpg"
-          >
+          <BackgroundImage w="100%" h="100%" src="">
             <Box
               h="50px"
               w="100%"
@@ -145,7 +140,7 @@ export default function Board() {
             >
               <Group justify="space-between">
                 <Group>
-                  <Button variant="transparent" color="white">
+                  <Button variant="transparent">
                     <Text size="20px" fw={700}>
                       Название Проекта
                     </Text>

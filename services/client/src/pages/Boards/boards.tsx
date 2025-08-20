@@ -165,8 +165,13 @@ export default function Boards() {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Flex justify="flex-start" h="calc(100vh - 90px)">
-          <Flex direction="column" gap="7px" maw="275px" w="100%">
+        <Flex className={styles.Content}>
+          <Flex
+            className={styles.LeftContent}
+            direction="column"
+            gap="7px"
+            w="100%"
+          >
             <Button variant="default" h="50px" leftSection={<IconBolt />}>
               Главная страница
             </Button>
@@ -285,6 +290,7 @@ export default function Boards() {
               scrollbarSize={5}
               scrollHideDelay={0}
               pr="10px"
+              style={{ width: "calc(100% + 10px)" }}
             >
               <Flex direction="column" gap="7px" w="100%">
                 <Group justify="flex-start" my="sm">
@@ -300,6 +306,67 @@ export default function Boards() {
                 >
                   {ItemsCards}
                 </SimpleGrid>
+              </Flex>
+
+              <Flex direction="column" gap="7px" w="100%" my="sm">
+                <Group justify="space-between" my="7px">
+                  <Group justify="flex-start">
+                    <Avatar
+                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                      radius="xl"
+                    />
+                    <Text fw={500} size="lg">
+                      React Projects
+                    </Text>
+                  </Group>
+
+                  <Group justify="flex-end" gap="5px">
+                    <Group>
+                      <ActionIcon variant="default" color="gray" size="36px">
+                        <IconPlus size="20px" />
+                      </ActionIcon>
+                    </Group>
+
+                    <Group>
+                      <Button
+                        variant="default"
+                        color="gray"
+                        leftSection={<IconUsers size="20px" />}
+                      >
+                        Участники
+                      </Button>
+                    </Group>
+
+                    <Group>
+                      <Button
+                        variant="default"
+                        color="gray"
+                        leftSection={<IconSettings size="20px" />}
+                      >
+                        Настройки
+                      </Button>
+                    </Group>
+                  </Group>
+                </Group>
+
+                <SimpleGrid
+                  cols={{ base: 1, sm: 2, lg: 5 }}
+                  spacing={{ base: 10, sm: "sm" }}
+                  verticalSpacing={{ base: "md", sm: "xl" }}
+                >
+                  {ItemsCards}
+                </SimpleGrid>
+
+                <Center className={styles.Paggination} w="100%">
+                  <Pagination
+                    total={cardData.length}
+                    value={activePage}
+                    onChange={setPage}
+                    size="sm"
+                    radius="xl"
+                    withEdges
+                  />
+                </Center>
               </Flex>
 
               <Flex direction="column" gap="7px" w="100%" my="sm">
