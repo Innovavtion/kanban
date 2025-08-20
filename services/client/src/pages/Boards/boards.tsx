@@ -309,69 +309,12 @@ export default function Boards() {
               </Flex>
 
               <Flex direction="column" gap="7px" w="100%" my="sm">
-                <Group justify="space-between" my="7px">
-                  <Group justify="flex-start">
-                    <Avatar
-                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-                      radius="xl"
-                    />
-                    <Text fw={500} size="lg">
-                      React Projects
-                    </Text>
-                  </Group>
-
-                  <Group justify="flex-end" gap="5px">
-                    <Group>
-                      <ActionIcon variant="default" color="gray" size="36px">
-                        <IconPlus size="20px" />
-                      </ActionIcon>
-                    </Group>
-
-                    <Group>
-                      <Button
-                        variant="default"
-                        color="gray"
-                        leftSection={<IconUsers size="20px" />}
-                      >
-                        Участники
-                      </Button>
-                    </Group>
-
-                    <Group>
-                      <Button
-                        variant="default"
-                        color="gray"
-                        leftSection={<IconSettings size="20px" />}
-                      >
-                        Настройки
-                      </Button>
-                    </Group>
-                  </Group>
-                </Group>
-
-                <SimpleGrid
-                  cols={{ base: 1, sm: 2, lg: 5 }}
-                  spacing={{ base: 10, sm: "sm" }}
-                  verticalSpacing={{ base: "md", sm: "xl" }}
+                <Group
+                  className={styles.WorkSpace}
+                  justify="space-between"
+                  my="7px"
                 >
-                  {ItemsCards}
-                </SimpleGrid>
-
-                <Center className={styles.Paggination} w="100%">
-                  <Pagination
-                    total={cardData.length}
-                    value={activePage}
-                    onChange={setPage}
-                    size="sm"
-                    radius="xl"
-                    withEdges
-                  />
-                </Center>
-              </Flex>
-
-              <Flex direction="column" gap="7px" w="100%" my="sm">
-                <Group justify="space-between" my="7px">
-                  <Group justify="flex-start">
+                  <Group>
                     <Avatar
                       src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
                       radius="xl"
@@ -381,7 +324,7 @@ export default function Boards() {
                     </Text>
                   </Group>
 
-                  <Group justify="flex-end" gap="5px">
+                  <Group gap="5px">
                     <Group>
                       <ActionIcon variant="default" color="gray" size="36px">
                         <IconPlus size="20px" />

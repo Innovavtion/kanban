@@ -18,6 +18,11 @@
   .LeftContent {
     max-width: 550px;
   }
+
+  .WorkSpace {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 .Paggination {
