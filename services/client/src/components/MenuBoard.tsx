@@ -7,9 +7,9 @@ import {
   IconInfoCircle,
   IconArchive,
   IconUsersPlus,
-  IconLock,
 } from "@tabler/icons-react";
 import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
+import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard";
 
 export default function MenuBoard() {
   return (
@@ -42,9 +42,7 @@ export default function MenuBoard() {
             </Avatar>
           </Avatar.Group>
 
-          <ActionIcon variant="default" size="36px">
-            <IconLock size="20px" />
-          </ActionIcon>
+          <MenuChangeVisibilityBoard />
         </Flex>
 
         <Divider />

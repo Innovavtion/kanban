@@ -25,11 +25,11 @@ import styles from "./board.module.css";
 import {
   IconEdit,
   IconLayout2Filled,
-  IconLock,
   IconPlus,
   IconUsersPlus,
 } from "@tabler/icons-react";
 import ComboxUserParcipant from "../../components/ComboxUserParcipant";
+import MenuChangeVisibilityBoard from "../../components/MenuChangeVisibilityBoard";
 
 const ArrayListWrapper = [
   {
@@ -278,9 +278,7 @@ export default function Board() {
                       </Tabs>
                     </Flex>
                   </Modal>
-                  <ActionIcon variant="default" size="36px">
-                    <IconLock size="20px" />
-                  </ActionIcon>
+                  <MenuChangeVisibilityBoard />
                   <MenuBoard />
                 </Group>
                 <Group hiddenFrom="sm" gap="7px">
