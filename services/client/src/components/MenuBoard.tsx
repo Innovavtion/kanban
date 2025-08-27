@@ -8,27 +8,35 @@ import {
   IconUsersPlus,
   IconInfoCircle,
 } from "@tabler/icons-react";
-import { Menu, ActionIcon, Divider, Avatar, Flex, Modal } from "@mantine/core";
+import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
 import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard";
 import { useState } from "react";
-import { useDisclosure } from "@mantine/hooks";
+import ModalAboutBoard from "./ModalAboutBoard";
+import ModalChangeVisibility from "./ModalChangeVisibility";
+import ModalChangeBackgrounds from "./ModalChangeBackgrounds";
 
 export default function MenuBoard() {
   const [opened, setOpened] = useState(false);
-  const [openedmoadl, { open, close }] = useDisclosure(false);
+
+  const [openModalAboutBoard, setModalAboutBoard] = useState(false);
+  const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
+  const [openModalChangeBackgrounds, setModalChangeBackgrounds] =
+    useState(false);
 
   return (
     <>
-      <Modal
-        opened={openedmoadl}
-        onClose={close}
-        title="Поделиться доской"
-        yOffset="5.5vh"
-        xOffset={0}
-        radius="lg"
-      >
-        <Flex direction="column" gap="md"></Flex>
-      </Modal>
+      <ModalAboutBoard
+        openModal={openModalAboutBoard}
+        updateOpenModal={setModalAboutBoard}
+      />
+      <ModalChangeVisibility
+        openModal={openModalChangeVisibility}
+        updateOpenModal={setModalChangeVisibility}
+      />
+      <ModalChangeBackgrounds
+        openModal={openModalChangeBackgrounds}
+        updateOpenModal={setModalChangeBackgrounds}
+      />
       <Menu
         position="bottom-end"
         offset={3.5}
@@ -68,13 +76,22 @@ export default function MenuBoard() {
 
           <Divider />
 
-          <Menu.Item leftSection={<IconInfoCircle size={14} />} onClick={open}>
+          <Menu.Item
+            leftSection={<IconInfoCircle size={14} />}
+            onClick={() => setModalAboutBoard(true)}
+          >
             О доске
           </Menu.Item>
-          <Menu.Item leftSection={<IconUsersPlus size={14} />}>
+          <Menu.Item
+            leftSection={<IconUsersPlus size={14} />}
+            onClick={() => setModalChangeVisibility(true)}
+          >
             Поделиться
           </Menu.Item>
-          <Menu.Item leftSection={<IconPhoto size={14} />}>
+          <Menu.Item
+            leftSection={<IconPhoto size={14} />}
+            onClick={() => setModalChangeBackgrounds(true)}
+          >
             Сменить фон
           </Menu.Item>
           <Menu.Item leftSection={<IconArchive size={14} />}>Архив</Menu.Item>

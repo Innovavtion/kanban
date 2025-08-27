@@ -19,9 +19,15 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import styles from "./board.module.css";
-import { IconEdit, IconLayout2Filled, IconPlus } from "@tabler/icons-react";
+import {
+  IconEdit,
+  IconLayout2Filled,
+  IconPlus,
+  IconUsersPlus,
+} from "@tabler/icons-react";
 import MenuChangeVisibilityBoard from "../../components/MenuChangeVisibilityBoard";
 import ModalChangeVisibility from "../../components/ModalChangeVisibility";
+import { useState } from "react";
 
 const ArrayListWrapper = [
   {
@@ -79,6 +85,7 @@ const ArrayListWrapper = [
 
 export default function Board() {
   const [opened, { toggle }] = useDisclosure();
+  const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
 
   return (
     <AppShell
@@ -160,7 +167,17 @@ export default function Board() {
                       +3
                     </Avatar>
                   </Avatar.Group>
-                  <ModalChangeVisibility />
+                  <ModalChangeVisibility
+                    openModal={openModalChangeVisibility}
+                    updateOpenModal={setModalChangeVisibility}
+                  />
+                  <Button
+                    variant="default"
+                    leftSection={<IconUsersPlus />}
+                    onClick={() => setModalChangeVisibility(true)}
+                  >
+                    Поделиться
+                  </Button>
                   <MenuChangeVisibilityBoard />
                   <MenuBoard />
                 </Group>
