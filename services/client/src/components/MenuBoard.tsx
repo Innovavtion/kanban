@@ -14,12 +14,14 @@ import { useState } from "react";
 import ModalAboutBoard from "./ModalAboutBoard";
 import ModalChangeVisibility from "./ModalChangeVisibility";
 import ModalChangeBackgrounds from "./ModalChangeBackgrounds";
+import ModalBoardArchive from "./ModalBoardArchive";
 
 export default function MenuBoard() {
   const [opened, setOpened] = useState(false);
 
   const [openModalAboutBoard, setModalAboutBoard] = useState(false);
   const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
+  const [openModalBoardArchive, setModalBoardArchive] = useState(false);
   const [openModalChangeBackgrounds, setModalChangeBackgrounds] =
     useState(false);
 
@@ -36,6 +38,10 @@ export default function MenuBoard() {
       <ModalChangeBackgrounds
         openModal={openModalChangeBackgrounds}
         updateOpenModal={setModalChangeBackgrounds}
+      />
+      <ModalBoardArchive
+        openModal={openModalBoardArchive}
+        updateOpenModal={setModalBoardArchive}
       />
       <Menu
         position="bottom-end"
@@ -94,9 +100,11 @@ export default function MenuBoard() {
           >
             Сменить фон
           </Menu.Item>
-          <Menu.Item leftSection={<IconArchive size={14} />}>Архив</Menu.Item>
-          <Menu.Item leftSection={<IconSettings size={14} />}>
-            Настройки
+          <Menu.Item
+            leftSection={<IconArchive size={14} />}
+            onClick={() => setModalBoardArchive(true)}
+          >
+            Архив
           </Menu.Item>
 
           <Divider />

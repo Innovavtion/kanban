@@ -1,4 +1,4 @@
-import { Button, Flex, Modal, TextInput } from "@mantine/core";
+import { AspectRatio, Modal, SimpleGrid } from "@mantine/core";
 import { memo } from "react";
 
 interface ModalProps {
@@ -16,14 +16,36 @@ const ModalChangeBackgrounds = memo((props: ModalProps) => {
       xOffset={0}
       radius="lg"
     >
-      <Flex direction="column" gap="md">
-        <Flex justify="space-between" gap="7px" w="100%">
-          <TextInput placeholder="Адрес электронной почты или имя" w="70%" />
-          <Button variant="default" w="30%">
-            Поделиться
-          </Button>
-        </Flex>
-      </Flex>
+      <SimpleGrid cols={2} spacing="sm" verticalSpacing="xs">
+        <AspectRatio ratio={1080 / 720} maw={300} mx="auto">
+          <img
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
+            alt="Panda"
+            style={{ borderRadius: "10px" }}
+          />
+        </AspectRatio>
+        <AspectRatio ratio={1080 / 720} maw={300} mx="auto">
+          <img
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png"
+            alt="Panda"
+            style={{ borderRadius: "10px" }}
+          />
+        </AspectRatio>
+        <AspectRatio ratio={1080 / 720} maw={300} mx="auto">
+          <img
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-7.png"
+            alt="Panda"
+            style={{ borderRadius: "10px" }}
+          />
+        </AspectRatio>
+        <AspectRatio ratio={1080 / 720} maw={300} mx="auto">
+          <img
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-9.png"
+            alt="Panda"
+            style={{ borderRadius: "10px" }}
+          />
+        </AspectRatio>
+      </SimpleGrid>
     </Modal>
   );
 });

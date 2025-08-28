@@ -91,7 +91,7 @@ export default function Boards() {
     >
       <Card.Section>
         <Image
-          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-8.png"
+          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
           height={155}
           alt="Norway"
         />

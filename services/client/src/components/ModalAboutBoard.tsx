@@ -12,7 +12,7 @@ const ModalAboutBoard = memo((props: ModalProps) => {
     <Modal
       opened={props.openModal}
       onClose={() => props.updateOpenModal(false)}
-      title="Поделиться доской"
+      title="О доске"
       yOffset="5.5vh"
       xOffset={0}
       radius="lg"

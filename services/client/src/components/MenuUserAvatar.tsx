@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import {
   IconLogout2,
   IconSettings,
@@ -20,6 +20,7 @@ import {
   Flex,
 } from "@mantine/core";
 import { useFullscreen } from "@mantine/hooks";
+import ModalUserSettings from "./ModalUserSettings";
 
 interface UserButtonProps extends React.ComponentPropsWithoutRef<"button"> {
   image: string;
@@ -55,66 +56,81 @@ export default function MenuUserAvatar() {
     getInitialValueInEffect: true,
   });
 
+  const [openModaUserSettings, setModalUserSettings] = useState(false);
+
   const { toggle } = useFullscreen();
 
   return (
-    <Menu position="bottom-end">
-      <Menu.Target>
-        <UserButton
-          image="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-          name="Nikita Devw"
-          email="nikitadevw@gmail.com"
-        />
-      </Menu.Target>
-      <Menu.Dropdown>
-        <Menu.Label>User</Menu.Label>
-        <Menu.Item>
-          <Group>
-            <Avatar
-              src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-              radius="xl"
-            />
-            <Flex direction="column">
-              <Text size="sm" fw={500}>
-                Nikita Devw
-              </Text>
-              <Text c="dimmed" size="xs">
-                nikitadevw@gmail.com
-              </Text>
-            </Flex>
+    <>
+      <ModalUserSettings
+        openModal={openModaUserSettings}
+        updateOpenModal={setModalUserSettings}
+      />
+      <Menu position="bottom-end">
+        <Menu.Target>
+          <UserButton
+            image="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+            name="Nikita Devw"
+            email="nikitadevw@gmail.com"
+          />
+        </Menu.Target>
+        <Menu.Dropdown>
+          <Menu.Label>User</Menu.Label>
+          <Menu.Item>
+            <Group>
+              <Avatar
+                src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                radius="xl"
+              />
+              <Flex direction="column">
+                <Text size="sm" fw={500}>
+                  Nikita Devw
+                </Text>
+                <Text c="dimmed" size="xs">
+                  nikitadevw@gmail.com
+                </Text>
+              </Flex>
+            </Group>
+          </Menu.Item>
+          <Divider />
+          <Menu.Item
+            leftSection={<IconSettings size={14} />}
+            onClick={() => setModalUserSettings(true)}
+          >
+            Settings
+          </Menu.Item>
+          <Menu.Item color="red" leftSection={<IconLogout2 size={14} />}>
+            Logout
+          </Menu.Item>
+          <Divider />
+          <Menu.Label>Application</Menu.Label>
+          <Group justify="flex-start" grow mx="xs" my="5px" gap="5px">
+            <ActionIcon
+              onClick={() =>
+                setColorScheme(
+                  computedColorScheme === "light" ? "dark" : "light"
+                )
+              }
+              variant="default"
+              aria-label="Theme set"
+              style={{ border: "none", background: "none" }}
+            >
+              {computedColorScheme === "dark" ? (
+                <IconMoon stroke={1.5} />
+              ) : (
+                <IconSun stroke={1.5} />
+              )}
+            </ActionIcon>
+            <ActionIcon
+              onClick={() => toggle()}
+              variant="default"
+              style={{ border: "none", background: "none" }}
+            >
+              <IconBrowserMaximize />
+            </ActionIcon>
           </Group>
-        </Menu.Item>
-        <Divider />
-        <Menu.Item leftSection={<IconSettings size={14} />}>Settings</Menu.Item>
-        <Menu.Item color="red" leftSection={<IconLogout2 size={14} />}>
-          Logout
-        </Menu.Item>
-        <Divider />
-        <Menu.Label>Application</Menu.Label>
-        <Group justify="flex-start" grow mx="xs" my="5px" gap="5px">
-          <ActionIcon
-            onClick={() =>
-              setColorScheme(computedColorScheme === "light" ? "dark" : "light")
-            }
-            variant="default"
-            aria-label="Theme set"
-            style={{ border: "none", background: "none" }}
-          >
-            {computedColorScheme === "dark" ? (
-              <IconMoon stroke={1.5} />
-            ) : (
-              <IconSun stroke={1.5} />
-            )}
-          </ActionIcon>
-          <ActionIcon
-            onClick={() => toggle()}
-            variant="default"
-            style={{ border: "none", background: "none" }}
-          >
-            <IconBrowserMaximize />
-          </ActionIcon>
-        </Group>
-      </Menu.Dropdown>
-    </Menu>
+        </Menu.Dropdown>
+      </Menu>
+    </>
   );
 }

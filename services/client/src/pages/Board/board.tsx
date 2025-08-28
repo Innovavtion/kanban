@@ -131,7 +131,11 @@ export default function Board() {
 
       <AppShell.Main>
         <Box h="calc(100vh - 50px)">
-          <BackgroundImage w="100%" h="100%" src="">
+          <BackgroundImage
+            w="100%"
+            h="100%"
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
+          >
             <Box
               h="50px"
               w="100%"
