@@ -13,7 +13,7 @@ export default function MenuBoard() {
   return (
     <Menu position="bottom-end" offset={3.5}>
       <Menu.Target>
-        <ActionIcon variant="default" size="27px">
+        <ActionIcon variant="default" size="27px" radius="md">
           <IconDots size="19px" />
         </ActionIcon>
       </Menu.Target>

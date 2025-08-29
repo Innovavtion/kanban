@@ -212,7 +212,7 @@ export default function Board() {
                     miw="275px"
                     maw="275px"
                     shadow="sm"
-                    radius="md"
+                    radius="lg"
                   >
                     <Group justify="space-between">
                       <Text fw={500}>{item.nameListWrapper}</Text>
@@ -281,6 +281,7 @@ export default function Board() {
                       variant="subtle"
                       leftSection={<IconPlus />}
                       mt="7px"
+                      radius="md"
                     >
                       Создать карточку
                     </Button>

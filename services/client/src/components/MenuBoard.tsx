@@ -1,5 +1,4 @@
 import {
-  IconSettings,
   IconDots,
   IconPhoto,
   IconTrash,
