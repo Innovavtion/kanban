@@ -34,6 +34,9 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { useState } from "react";
+import ModalWorkspaceSetting from "../../components/ModalWorkspaceSetting";
+import ModalWorkspaceUsers from "../../components/ModalWorkspaceUsers";
+import ModalWorkspaceBoard from "../../components/ModalWorkspaceBoard";
 
 function chunk<T>(array: T[], size: number): T[][] {
   if (!array.length) {
@@ -78,6 +81,9 @@ const ArrayWorkSpace = [
 
 export default function Boards() {
   const [opened, { toggle }] = useDisclosure();
+  const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
+  const [openModalWorkspaceUsers, setModalWorkspaceUsers] = useState(false);
+  const [openModalWorkspaceBoard, setModalWorkspaceBoard] = useState(false);
 
   const [activePage, setPage] = useState(1);
   const ItemsCards = cardData[activePage - 1].map((item) => (
@@ -161,29 +167,106 @@ export default function Boards() {
       </AppShell.Header>
 
       <AppShell.Navbar py="md" px={4}>
-        Burger menu
+        <Button
+          variant="default"
+          h="50px"
+          leftSection={<IconLayoutCardsFilled />}
+          component="a"
+          href="/boards"
+        >
+          Доски
+        </Button>
+
+        <Group justify="space-between" mb="sm" mt="sm">
+          <Text fw={500}>Рабочие пространства</Text>
+        </Group>
+
+        <ScrollArea
+          h="100%"
+          scrollbarSize={5}
+          scrollHideDelay={0}
+          pr="7px"
+          style={{ width: "calc(100% + 7px)" }}
+        >
+          <Accordion variant="separated">
+            {ArrayWorkSpace.map((item, index) => (
+              <Accordion.Item value={`${index}`}>
+                <Accordion.Control
+                  icon={
+                    <Avatar
+                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                      radius="xl"
+                    />
+                  }
+                >
+                  {item.nameWorkSpace}
+                </Accordion.Control>
+
+                {item.boards.map((board) => (
+                  <Accordion.Panel>
+                    <Card
+                      shadow="sm"
+                      radius="md"
+                      component="a"
+                      href="/board"
+                      withBorder
+                    >
+                      <Card.Section></Card.Section>
+
+                      <Group justify="flex-start" my="sm">
+                        <Text fw={500}> {board.boardName} </Text>
+                      </Group>
+                      <Group justify="flex-start" gap="5px">
+                        <Badge color="orange" size="sm">
+                          JavaScript
+                        </Badge>
+                        <Badge color="blue" size="sm">
+                          React
+                        </Badge>
+                      </Group>
+                      <Group justify="flex-start" mt="xs" gap="5px">
+                        <Tooltip label="Tasks" position="bottom">
+                          <Badge color="gray">{`10 / 20`}</Badge>
+                        </Tooltip>
+                        <Tooltip label="Progress" position="bottom">
+                          <Badge color="gray">{`50%`}</Badge>
+                        </Tooltip>
+                      </Group>
+                    </Card>
+                  </Accordion.Panel>
+                ))}
+              </Accordion.Item>
+            ))}
+          </Accordion>
+        </ScrollArea>
       </AppShell.Navbar>
 
       <AppShell.Main>
         <Flex className={styles.Content}>
+          <ModalWorkspaceUsers
+            openModal={openModalWorkspaceUsers}
+            updateOpenModal={setModalWorkspaceUsers}
+          />
+          <ModalWorkspaceSetting
+            openModal={openModalWorkspaceSetting}
+            updateOpenModal={setModalWorkspaceSetting}
+          />
+
           <Flex
             className={styles.LeftContent}
             direction="column"
             gap="7px"
             w="100%"
           >
-            <Button variant="default" h="50px" leftSection={<IconBolt />}>
-              Главная страница
-            </Button>
-            <Button variant="default" h="50px" leftSection={<IconTemplate />}>
-              Шаблоны
-            </Button>
             <Button
               variant="default"
               h="50px"
               leftSection={<IconLayoutCardsFilled />}
             >
               Доски
+            </Button>
+            <Button variant="default" h="50px" leftSection={<IconTemplate />}>
+              Шаблоны
             </Button>
 
             <Divider my="7px" />
@@ -226,6 +309,7 @@ export default function Boards() {
                           color="gray"
                           leftSection={<IconUsers size="20px" />}
                           w="100%"
+                          onClick={() => setModalWorkspaceUsers(true)}
                         >
                           Участники
                         </Button>
@@ -237,6 +321,7 @@ export default function Boards() {
                           color="gray"
                           leftSection={<IconSettings size="20px" />}
                           w="100%"
+                          onClick={() => setModalWorkspaceSetting(true)}
                         >
                           Настройки
                         </Button>
@@ -249,7 +334,7 @@ export default function Boards() {
                           shadow="sm"
                           radius="md"
                           component="a"
-                          href=""
+                          href="/board"
                           withBorder
                         >
                           <Card.Section></Card.Section>
@@ -326,7 +411,16 @@ export default function Boards() {
 
                   <Group gap="5px">
                     <Group>
-                      <ActionIcon variant="default" color="gray" size="36px">
+                      <ModalWorkspaceBoard
+                        openModal={openModalWorkspaceBoard}
+                        updateOpenModal={setModalWorkspaceBoard}
+                      />
+                      <ActionIcon
+                        variant="default"
+                        color="gray"
+                        size="36px"
+                        onClick={() => setModalWorkspaceBoard(true)}
+                      >
                         <IconPlus size="20px" />
                       </ActionIcon>
                     </Group>
@@ -336,6 +430,7 @@ export default function Boards() {
                         variant="default"
                         color="gray"
                         leftSection={<IconUsers size="20px" />}
+                        onClick={() => setModalWorkspaceUsers(true)}
                       >
                         Участники
                       </Button>
@@ -346,6 +441,7 @@ export default function Boards() {
                         variant="default"
                         color="gray"
                         leftSection={<IconSettings size="20px" />}
+                        onClick={() => setModalWorkspaceSetting(true)}
                       >
                         Настройки
                       </Button>
