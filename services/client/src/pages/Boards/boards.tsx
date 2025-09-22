@@ -1,5 +1,4 @@
 import {
-  IconBolt,
   IconClockHour3,
   IconLayout2Filled,
   IconLayoutCardsFilled,
@@ -37,6 +36,7 @@ import { useState } from "react";
 import ModalWorkspaceSetting from "../../components/ModalWorkspaceSetting";
 import ModalWorkspaceUsers from "../../components/ModalWorkspaceUsers";
 import ModalWorkspaceBoard from "../../components/ModalWorkspaceBoard";
+import ModalCreateWorkspace from "../../components/ModalCreateWorkspace";
 
 function chunk<T>(array: T[], size: number): T[][] {
   if (!array.length) {
@@ -84,6 +84,7 @@ export default function Boards() {
   const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
   const [openModalWorkspaceUsers, setModalWorkspaceUsers] = useState(false);
   const [openModalWorkspaceBoard, setModalWorkspaceBoard] = useState(false);
+  const [openModalCreateWorkspace, setModalCreateWorkspace] = useState(false);
 
   const [activePage, setPage] = useState(1);
   const ItemsCards = cardData[activePage - 1].map((item) => (
@@ -251,6 +252,10 @@ export default function Boards() {
             openModal={openModalWorkspaceSetting}
             updateOpenModal={setModalWorkspaceSetting}
           />
+          <ModalCreateWorkspace
+            openModal={openModalCreateWorkspace}
+            updateOpenModal={setModalCreateWorkspace}
+          />
 
           <Flex
             className={styles.LeftContent}
@@ -276,6 +281,7 @@ export default function Boards() {
               <ActionIcon
                 variant="default"
                 style={{ border: "none", background: "none" }}
+                onClick={() => setModalCreateWorkspace(true)}
               >
                 <IconSquarePlus />
               </ActionIcon>
