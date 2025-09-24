@@ -1,5 +1,6 @@
-import { Avatar, Button, Flex, Input, Modal, Tabs } from "@mantine/core";
 import { memo } from "react";
+
+import { Avatar, Button, Flex, Input, Modal, Tabs } from "@mantine/core";
 
 interface ModalProps {
   openModal: boolean;

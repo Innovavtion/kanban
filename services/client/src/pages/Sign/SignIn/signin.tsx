@@ -1,3 +1,7 @@
+import { Link } from "react-router";
+
+import { useForm } from "@mantine/form";
+
 import {
   Button,
   Center,
@@ -9,10 +13,6 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import { useForm } from "@mantine/form";
-
-import styles from "./signin.module.css";
-import { Link } from "react-router";
 
 import {
   IconAt,
@@ -20,6 +20,8 @@ import {
   IconBrandGoogleFilled,
   IconBrandYandex,
 } from "@tabler/icons-react";
+
+import styles from "./signin.module.css";
 
 export default function SignIn() {
   const form = useForm({

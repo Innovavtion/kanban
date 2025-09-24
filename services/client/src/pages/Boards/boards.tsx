@@ -1,15 +1,10 @@
-import {
-  IconClockHour3,
-  IconLayout2Filled,
-  IconLayoutCardsFilled,
-  IconPlus,
-  IconSettings,
-  IconSquarePlus,
-  IconTemplate,
-  IconUsers,
-} from "@tabler/icons-react";
+import { useState } from "react";
+
+import ModalWorkspaceSetting from "../../components/ModalWorkspaceSetting";
+import ModalWorkspaceUsers from "../../components/ModalWorkspaceUsers";
+import ModalWorkspaceBoard from "../../components/ModalWorkspaceBoard";
+import ModalCreateWorkspace from "../../components/ModalCreateWorkspace";
 import MenuUserAvatar from "../../components/MenuUserAvatar";
-import styles from "./boards.module.css";
 
 import {
   Accordion,
@@ -30,11 +25,19 @@ import {
   Text,
   Tooltip,
 } from "@mantine/core";
-import { useState } from "react";
-import ModalWorkspaceSetting from "../../components/ModalWorkspaceSetting";
-import ModalWorkspaceUsers from "../../components/ModalWorkspaceUsers";
-import ModalWorkspaceBoard from "../../components/ModalWorkspaceBoard";
-import ModalCreateWorkspace from "../../components/ModalCreateWorkspace";
+
+import {
+  IconClockHour3,
+  IconLayout2Filled,
+  IconLayoutCardsFilled,
+  IconPlus,
+  IconSettings,
+  IconSquarePlus,
+  IconTemplate,
+  IconUsers,
+} from "@tabler/icons-react";
+
+import styles from "./boards.module.css";
 
 function chunk<T>(array: T[], size: number): T[][] {
   if (!array.length) {

@@ -1,11 +1,9 @@
 import { forwardRef, useState } from "react";
-import {
-  IconLogout2,
-  IconSettings,
-  IconSun,
-  IconMoon,
-  IconBrowserMaximize,
-} from "@tabler/icons-react";
+
+import ModalUserSettings from "./ModalUserSettings";
+
+import { useFullscreen } from "@mantine/hooks";
+
 import {
   Group,
   Avatar,
@@ -19,8 +17,14 @@ import {
   Divider,
   Flex,
 } from "@mantine/core";
-import { useFullscreen } from "@mantine/hooks";
-import ModalUserSettings from "./ModalUserSettings";
+
+import {
+  IconLogout2,
+  IconSettings,
+  IconSun,
+  IconMoon,
+  IconBrowserMaximize,
+} from "@tabler/icons-react";
 
 interface UserButtonProps extends React.ComponentPropsWithoutRef<"button"> {
   image: string;

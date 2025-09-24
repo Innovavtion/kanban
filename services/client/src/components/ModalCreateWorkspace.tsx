@@ -1,5 +1,6 @@
-import { Modal } from "@mantine/core";
 import { memo } from "react";
+
+import { Modal } from "@mantine/core";
 
 interface ModalProps {
   openModal: boolean;

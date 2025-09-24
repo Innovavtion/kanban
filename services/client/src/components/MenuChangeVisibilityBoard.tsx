@@ -1,4 +1,5 @@
 import { ActionIcon, Flex, Menu, Text } from "@mantine/core";
+
 import { IconLock, IconUsers, IconWorld } from "@tabler/icons-react";
 
 export default function MenuChangeVisibilityBoard() {

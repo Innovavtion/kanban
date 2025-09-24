@@ -1,3 +1,5 @@
+import { Menu, ActionIcon } from "@mantine/core";
+
 import {
   IconDots,
   IconHexagonPlus,
@@ -7,7 +9,6 @@ import {
   IconArchive,
   IconTrash,
 } from "@tabler/icons-react";
-import { Menu, ActionIcon } from "@mantine/core";
 
 export default function MenuBoard() {
   return (

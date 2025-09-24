@@ -1,6 +1,11 @@
+import { useState } from "react";
+
 import MenuList from "../../components/MenuList";
 import MenuBoard from "../../components/MenuBoard";
 import MenuUserAvatar from "../../components/MenuUserAvatar";
+import MenuChangeVisibilityBoard from "../../components/MenuChangeVisibilityBoard";
+import ModalChangeVisibility from "../../components/ModalChangeVisibility";
+
 import {
   ActionIcon,
   AppShell,
@@ -16,16 +21,15 @@ import {
   ScrollArea,
   Text,
 } from "@mantine/core";
-import styles from "./board.module.css";
+
 import {
   IconEdit,
   IconLayout2Filled,
   IconPlus,
   IconUsersPlus,
 } from "@tabler/icons-react";
-import MenuChangeVisibilityBoard from "../../components/MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "../../components/ModalChangeVisibility";
-import { useState } from "react";
+
+import styles from "./board.module.css";
 
 const ArrayListWrapper = [
   {
@@ -155,8 +159,12 @@ export default function Board() {
             >
               <Group justify="space-between">
                 <Group>
-                  <Button variant="transparent">
-                    <Text size="20px" fw={700}>
+                  <Button variant="subtle">
+                    <Text
+                      size="20px"
+                      fw={700}
+                      style={{ color: "var(--mantine-color-body)" }}
+                    >
                       Название Проекта
                     </Text>
                   </Button>

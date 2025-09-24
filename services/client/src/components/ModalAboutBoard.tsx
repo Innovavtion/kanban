@@ -1,6 +1,8 @@
-import { Avatar, Flex, Group, Modal, Text, Textarea } from "@mantine/core";
-import { IconAlignJustified, IconUser } from "@tabler/icons-react";
 import { memo } from "react";
+
+import { Avatar, Flex, Group, Modal, Text, Textarea } from "@mantine/core";
+
+import { IconAlignJustified, IconUser } from "@tabler/icons-react";
 
 interface ModalProps {
   openModal: boolean;

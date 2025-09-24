@@ -1,5 +1,6 @@
-import { Button, Flex, Modal, Paper, Text, TextInput } from "@mantine/core";
 import { memo } from "react";
+
+import { Button, Flex, Modal, Paper, Text, TextInput } from "@mantine/core";
 
 interface ModalProps {
   openModal: boolean;

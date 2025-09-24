@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   CheckIcon,
   Combobox,
@@ -6,8 +8,8 @@ import {
   InputBase,
   useCombobox,
 } from "@mantine/core";
+
 import { IconChevronDown } from "@tabler/icons-react";
-import { useState } from "react";
 
 const groceries = ["Администратор", "Участник", "Покинуть доску"];
 

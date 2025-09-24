@@ -1,3 +1,13 @@
+import { useState } from "react";
+
+import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard";
+import ModalChangeVisibility from "./ModalChangeVisibility";
+import ModalChangeBackgrounds from "./ModalChangeBackgrounds";
+import ModalBoardArchive from "./ModalBoardArchive";
+import ModalAboutBoard from "./ModalAboutBoard";
+
+import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
+
 import {
   IconDots,
   IconPhoto,
@@ -7,13 +17,6 @@ import {
   IconUsersPlus,
   IconInfoCircle,
 } from "@tabler/icons-react";
-import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
-import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard";
-import { useState } from "react";
-import ModalAboutBoard from "./ModalAboutBoard";
-import ModalChangeVisibility from "./ModalChangeVisibility";
-import ModalChangeBackgrounds from "./ModalChangeBackgrounds";
-import ModalBoardArchive from "./ModalBoardArchive";
 
 export default function MenuBoard() {
   const [opened, setOpened] = useState(false);

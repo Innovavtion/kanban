@@ -1,3 +1,7 @@
+import { memo } from "react";
+
+import ComboxUserParcipant from "./ComboxUserParcipant";
+
 import {
   Avatar,
   Button,
@@ -8,8 +12,6 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import ComboxUserParcipant from "./ComboxUserParcipant";
-import { memo } from "react";
 
 interface ModalProps {
   openModal: boolean;
