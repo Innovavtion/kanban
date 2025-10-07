@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import ComboxChangeVisibility from "./ComboxChangeVisibility";
+
 import {
   AspectRatio,
   Box,
@@ -10,7 +12,6 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import ComboxChangeVisibility from "./ComboxChangeVisibility";
 
 interface ModalProps {
   openModal: boolean;

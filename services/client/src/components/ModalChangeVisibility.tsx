@@ -12,6 +12,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
+import { IconCheck, IconX } from "@tabler/icons-react";
 
 interface ModalProps {
   openModal: boolean;
@@ -43,58 +44,74 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
 
           <Tabs.Panel value="parcipant">
             <Group pt="md">
-              <Avatar
-                src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-                radius="xl"
-              />
-              <Flex direction="row" justify="space-between" w="86.7%">
-                <Flex direction="column">
-                  <Text size="sm" fw={500}>
-                    Nikita Devw
-                  </Text>
-                  <Text c="dimmed" size="xs">
-                    nikitadevw@gmail.com
-                  </Text>
+              <Flex direction="row" justify="space-between" w="100%">
+                <Flex gap="15px">
+                  <Avatar
+                    src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                    radius="xl"
+                  />
+                  <Flex direction="column">
+                    <Text size="sm" fw={500}>
+                      Nikita Devw
+                    </Text>
+                    <Text c="dimmed" size="xs">
+                      nikitadevw@gmail.com
+                    </Text>
+                  </Flex>
                 </Flex>
-                <ComboxUserParcipant />
+                <Flex>
+                  <ComboxUserParcipant />
+                </Flex>
               </Flex>
             </Group>
             <Group pt="md">
-              <Avatar
-                src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-7.png"
-                radius="xl"
-              />
-              <Flex direction="row" justify="space-between" w="86.7%">
-                <Flex direction="column">
-                  <Text size="sm" fw={500}>
-                    First Last
-                  </Text>
-                  <Text c="dimmed" size="xs">
-                    user@gmail.com
-                  </Text>
+              <Flex direction="row" justify="space-between" w="100%">
+                <Flex gap="15px">
+                  <Avatar
+                    src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-7.png"
+                    radius="xl"
+                  />
+                  <Flex direction="column">
+                    <Text size="sm" fw={500}>
+                      First Last
+                    </Text>
+                    <Text c="dimmed" size="xs">
+                      user@gmail.com
+                    </Text>
+                  </Flex>
                 </Flex>
-                <ComboxUserParcipant />
+                <Flex>
+                  <ComboxUserParcipant />
+                </Flex>
               </Flex>
             </Group>
           </Tabs.Panel>
 
           <Tabs.Panel value="accession">
             <Group pt="md">
-              <Avatar
-                src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-                radius="xl"
-              />
-              <Flex direction="row" justify="space-between" w="86.7%">
-                <Flex direction="column">
-                  <Text size="sm" fw={500}>
-                    Nikita Devw
-                  </Text>
-                  <Text c="dimmed" size="xs">
-                    nikitadevw@gmail.com
-                  </Text>
+              <Flex direction="row" justify="space-between" w="100%">
+                <Flex gap="15px">
+                  <Avatar
+                    src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                    radius="xl"
+                  />
+                  <Flex direction="column">
+                    <Text size="sm" fw={500}>
+                      Nikita Devw
+                    </Text>
+                    <Text c="dimmed" size="xs">
+                      nikitadevw@gmail.com
+                    </Text>
+                  </Flex>
                 </Flex>
-                <Button variant="default">Принять</Button>
-                <Button variant="default">Отклонить</Button>
+                <Flex gap="5px">
+                  <Button variant="default">
+                    <IconCheck />
+                  </Button>
+                  <Button variant="default">
+                    <IconX />
+                  </Button>
+                </Flex>
               </Flex>
             </Group>
           </Tabs.Panel>
