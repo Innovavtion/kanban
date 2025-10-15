@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import ModalWorkspaceSetting from "../../components/ModalWorkspaceSetting";
-import ModalWorkspaceUsers from "../../components/ModalWorkspaceUsers";
-import ModalWorkspaceBoard from "../../components/ModalWorkspaceBoard";
-import ModalCreateWorkspace from "../../components/ModalCreateWorkspace";
-import MenuUserAvatar from "../../components/MenuUserAvatar";
+import ModalWorkspaceSetting from "@/shared/ui/ModalWorkspaceSetting";
+import ModalWorkspaceUsers from "@/shared/ui/ModalWorkspaceUsers";
+import ModalWorkspaceBoard from "@/shared/ui/ModalWorkspaceBoard";
+import ModalWorkspaceCreate from "@/shared/ui/ModalWorkspaceCreate";
+import MenuUserAvatar from "@/shared/ui/MenuUserAvatar";
 
 import {
   Accordion,
@@ -192,7 +192,7 @@ export default function Boards() {
             openModal={openModalWorkspaceSetting}
             updateOpenModal={setModalWorkspaceSetting}
           />
-          <ModalCreateWorkspace
+          <ModalWorkspaceCreate
             openModal={openModalCreateWorkspace}
             updateOpenModal={setModalCreateWorkspace}
           />

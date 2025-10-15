@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import MenuList from "../../components/MenuList";
-import MenuBoard from "../../components/MenuBoard";
-import MenuUserAvatar from "../../components/MenuUserAvatar";
-import MenuChangeVisibilityBoard from "../../components/MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "../../components/ModalChangeVisibility";
+import MenuList from "@/shared/ui/MenuList";
+import MenuBoard from "@/shared/ui/MenuBoard";
+import MenuUserAvatar from "@/shared/ui/MenuUserAvatar";
+import MenuChangeVisibilityBoard from "@/shared/ui/MenuChangeVisibilityBoard";
+import ModalChangeVisibility from "@/shared/ui/ModalChangeVisibility";
 
 import {
   ActionIcon,

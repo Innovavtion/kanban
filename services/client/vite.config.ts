@@ -12,6 +12,9 @@ export default defineConfig({
     alias: {
       // Фикс проблемы лагов при загрузке страницы в дев режиме
       "@tabler/icons-react": "@tabler/icons-react/dist/esm/icons/index.mjs",
+
+      // alias
+      "@": "/src",
     },
   },
 });
