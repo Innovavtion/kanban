@@ -1,9 +1,9 @@
 import { createBrowserRouter, redirect } from "react-router-dom";
 
-import SignIn from "@/pages/SignIn/signin";
-import SignUp from "@/pages/SignUp/signup";
-import Boards from "@/pages/Boards/boards";
-import Board from "@/pages/Board/board";
+import { SignIn } from "@/pages/SignIn";
+import { SignUp } from "@/pages/SignUp";
+import { Boards } from "@/pages/Boards";
+import { Board } from "@/pages/Board";
 
 export type AuthGuardProps = {
   redirectPath: string;

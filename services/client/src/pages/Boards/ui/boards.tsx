@@ -80,7 +80,7 @@ const ArrayWorkSpace = [
   },
 ];
 
-export default function Boards() {
+export function Boards() {
   const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
   const [openModalWorkspaceUsers, setModalWorkspaceUsers] = useState(false);
   const [openModalWorkspaceBoard, setModalWorkspaceBoard] = useState(false);

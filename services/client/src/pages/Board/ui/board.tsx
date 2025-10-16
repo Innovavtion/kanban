@@ -85,7 +85,7 @@ const ArrayListWrapper = [
   },
 ];
 
-export default function Board() {
+export function Board() {
   const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
 
   return (
