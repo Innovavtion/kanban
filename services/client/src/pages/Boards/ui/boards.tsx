@@ -4,7 +4,6 @@ import ModalWorkspaceSetting from "@/shared/ui/ModalWorkspaceSetting";
 import ModalWorkspaceUsers from "@/shared/ui/ModalWorkspaceUsers";
 import ModalWorkspaceBoard from "@/shared/ui/ModalWorkspaceBoard";
 import ModalWorkspaceCreate from "@/shared/ui/ModalWorkspaceCreate";
-import MenuUserAvatar from "@/shared/ui/MenuUserAvatar";
 
 import {
   Accordion,
@@ -28,7 +27,6 @@ import {
 
 import {
   IconClockHour3,
-  IconLayout2Filled,
   IconLayoutCardsFilled,
   IconPlus,
   IconSettings,
@@ -38,6 +36,7 @@ import {
 } from "@tabler/icons-react";
 
 import styles from "./boards.module.css";
+import { Header } from "@/widgets/header";
 
 function chunk<T>(array: T[], size: number): T[][] {
   if (!array.length) {
@@ -139,47 +138,7 @@ export function Boards() {
       padding="lg"
     >
       <AppShell.Header>
-        <Group h="100%" justify="space-between" px="md">
-          <Group visibleFrom="sm" flex="1" justify="space-between">
-            <Button
-              variant="subtle"
-              leftSection={<IconLayout2Filled size={25} />}
-              component="a"
-              href="/boards"
-              px="5px"
-            >
-              <Text
-                size="15px"
-                fw={700}
-                variant="gradient"
-                gradient={{ from: "blue", to: "cyan", deg: 90 }}
-              >
-                KANBAN
-              </Text>
-            </Button>
-            <MenuUserAvatar />
-          </Group>
-
-          <Group hiddenFrom="sm" justify="space-between" style={{ flex: 1 }}>
-            <Button
-              variant="subtle"
-              leftSection={<IconLayout2Filled size={25} />}
-              component="a"
-              href="/boards"
-              px="5px"
-            >
-              <Text
-                size="15px"
-                fw={700}
-                variant="gradient"
-                gradient={{ from: "blue", to: "cyan", deg: 90 }}
-              >
-                KANBAN
-              </Text>
-            </Button>
-            <MenuUserAvatar />
-          </Group>
-        </Group>
+        <Header />
       </AppShell.Header>
 
       <AppShell.Main>

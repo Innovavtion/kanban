@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import MenuList from "@/shared/ui/MenuList";
 import MenuBoard from "@/shared/ui/MenuBoard";
-import MenuUserAvatar from "@/shared/ui/MenuUserAvatar";
 import MenuChangeVisibilityBoard from "@/shared/ui/MenuChangeVisibilityBoard";
 import ModalChangeVisibility from "@/shared/ui/ModalChangeVisibility";
 
@@ -22,14 +21,10 @@ import {
   Text,
 } from "@mantine/core";
 
-import {
-  IconEdit,
-  IconLayout2Filled,
-  IconPlus,
-  IconUsersPlus,
-} from "@tabler/icons-react";
+import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
+import { Header } from "@/widgets/header";
 
 const ArrayListWrapper = [
   {
@@ -98,47 +93,7 @@ export function Board() {
       }}
     >
       <AppShell.Header>
-        <Group h="100%" justify="space-between" px="md">
-          <Group visibleFrom="sm" flex="1" justify="space-between">
-            <Button
-              variant="subtle"
-              leftSection={<IconLayout2Filled size={25} />}
-              component="a"
-              href="/boards"
-              px="5px"
-            >
-              <Text
-                size="15px"
-                fw={700}
-                variant="gradient"
-                gradient={{ from: "blue", to: "cyan", deg: 90 }}
-              >
-                KANBAN
-              </Text>
-            </Button>
-            <MenuUserAvatar />
-          </Group>
-
-          <Group hiddenFrom="sm" flex="1" justify="space-between">
-            <Button
-              variant="subtle"
-              leftSection={<IconLayout2Filled size={25} />}
-              component="a"
-              href="/boards"
-              px="5px"
-            >
-              <Text
-                size="15px"
-                fw={700}
-                variant="gradient"
-                gradient={{ from: "blue", to: "cyan", deg: 90 }}
-              >
-                KANBAN
-              </Text>
-            </Button>
-            <MenuUserAvatar />
-          </Group>
-        </Group>
+        <Header />
       </AppShell.Header>
 
       <AppShell.Main>
