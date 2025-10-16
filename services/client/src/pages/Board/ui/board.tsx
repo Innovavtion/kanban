@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { Header } from "@/widgets/header";
+
 import MenuList from "@/shared/ui/MenuList";
 import MenuBoard from "@/shared/ui/MenuBoard";
 import MenuChangeVisibilityBoard from "@/shared/ui/MenuChangeVisibilityBoard";
@@ -24,7 +26,6 @@ import {
 import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
-import { Header } from "@/widgets/header";
 
 const ArrayListWrapper = [
   {

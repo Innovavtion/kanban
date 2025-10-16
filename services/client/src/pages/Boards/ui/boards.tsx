@@ -1,5 +1,11 @@
 import { useState } from "react";
 
+import { ArrayLastBoards, ArrayWorkSpaces } from "../api/boards.api";
+
+import WorkspacePagination from "./WorkspacePagination/workspacePagination";
+
+import { Header } from "@/widgets/header";
+
 import ModalWorkspaceSetting from "@/shared/ui/ModalWorkspaceSetting";
 import ModalWorkspaceUsers from "@/shared/ui/ModalWorkspaceUsers";
 import ModalWorkspaceBoard from "@/shared/ui/ModalWorkspaceBoard";
@@ -13,12 +19,10 @@ import {
   Badge,
   Button,
   Card,
-  Center,
   Divider,
   Flex,
   Group,
   Image,
-  Pagination,
   ScrollArea,
   SimpleGrid,
   Text,
@@ -36,96 +40,12 @@ import {
 } from "@tabler/icons-react";
 
 import styles from "./boards.module.css";
-import { Header } from "@/widgets/header";
-
-function chunk<T>(array: T[], size: number): T[][] {
-  if (!array.length) {
-    return [];
-  }
-  const head = array.slice(0, size);
-  const tail = array.slice(size);
-  return [head, ...chunk(tail, size)];
-}
-
-const cardData = chunk(
-  Array(50)
-    .fill(0)
-    .map((_, index) => index),
-  5
-);
-
-const ArrayWorkSpace = [
-  {
-    nameWorkSpace: "Bitrix Group",
-    boards: [
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-    ],
-  },
-  {
-    nameWorkSpace: "Kanban Group",
-    boards: [{ boardName: "Название проекта" }],
-  },
-  {
-    nameWorkSpace: "React Projects",
-    boards: [
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-      { boardName: "Название проекта" },
-    ],
-  },
-];
 
 export function Boards() {
   const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
   const [openModalWorkspaceUsers, setModalWorkspaceUsers] = useState(false);
   const [openModalWorkspaceBoard, setModalWorkspaceBoard] = useState(false);
   const [openModalCreateWorkspace, setModalCreateWorkspace] = useState(false);
-
-  const [activePage, setPage] = useState(1);
-  const ItemsCards = cardData[activePage - 1].map((item) => (
-    <Card
-      shadow="sm"
-      padding="lg"
-      radius="md"
-      withBorder
-      component="a"
-      href="/board"
-    >
-      <Card.Section>
-        <Image
-          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
-          height={155}
-          alt="Norway"
-        />
-      </Card.Section>
-
-      <Group justify="flex-start" mt="md">
-        <Text fw={500}>Название проекта</Text>
-      </Group>
-      <Group justify="flex-start">
-        <Text c="dimmed" fw={500} size="11.5px">
-          React Projects
-        </Text>
-      </Group>
-      <Group justify="flex-end" mt="lg" gap="5px">
-        <Badge color="orange">JavaScript</Badge>
-        <Badge color="blue">React</Badge>
-      </Group>
-      <Group justify="flex-end" mt="xs" gap="5px">
-        <Badge color="gray">{item}</Badge>
-        <Tooltip label="Tasks" position="bottom">
-          <Badge color="gray">{`10 / 20`}</Badge>
-        </Tooltip>
-        <Tooltip label="Progress" position="bottom">
-          <Badge color="gray">{`50%`}</Badge>
-        </Tooltip>
-      </Group>
-    </Card>
-  ));
 
   return (
     <AppShell
@@ -194,7 +114,7 @@ export function Boards() {
               style={{ width: "calc(100% + 7px)" }}
             >
               <Accordion variant="separated">
-                {ArrayWorkSpace.map((item, index) => (
+                {ArrayWorkSpaces.map((workspace, index) => (
                   <Accordion.Item value={`${index}`}>
                     <Accordion.Control
                       icon={
@@ -204,7 +124,7 @@ export function Boards() {
                         />
                       }
                     >
-                      {item.nameWorkSpace}
+                      {workspace.title}
                     </Accordion.Control>
 
                     <Accordion.Panel>
@@ -233,7 +153,7 @@ export function Boards() {
                       </Group>
                     </Accordion.Panel>
 
-                    {item.boards.map((board) => (
+                    {workspace.boards.map((board) => (
                       <Accordion.Panel>
                         <Card
                           shadow="sm"
@@ -245,15 +165,14 @@ export function Boards() {
                           <Card.Section></Card.Section>
 
                           <Group justify="flex-start" my="sm">
-                            <Text fw={500}> {board.boardName} </Text>
+                            <Text fw={500}> {board.title} </Text>
                           </Group>
                           <Group justify="flex-start" gap="5px">
-                            <Badge color="orange" size="sm">
-                              JavaScript
-                            </Badge>
-                            <Badge color="blue" size="sm">
-                              React
-                            </Badge>
+                            {board.bages?.map((bage) => (
+                              <Badge color={bage.color} size="sm">
+                                {bage.title}
+                              </Badge>
+                            ))}
                           </Group>
                           <Group justify="flex-start" mt="xs" gap="5px">
                             <Tooltip label="Tasks" position="bottom">
@@ -294,85 +213,114 @@ export function Boards() {
                   spacing={{ base: 10, sm: "sm" }}
                   verticalSpacing={{ base: "md", sm: "xl" }}
                 >
-                  {ItemsCards}
+                  {ArrayLastBoards.map((board) => (
+                    <Card
+                      shadow="sm"
+                      padding="lg"
+                      radius="md"
+                      withBorder
+                      component="a"
+                      href="/board"
+                    >
+                      <Card.Section>
+                        <Image
+                          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
+                          height={155}
+                          alt="Norway"
+                        />
+                      </Card.Section>
+
+                      <Group justify="flex-start" mt="md">
+                        <Text fw={500}>{board.title}</Text>
+                      </Group>
+                      <Group justify="flex-start">
+                        <Text c="dimmed" fw={500} size="11.5px">
+                          {board.workspaceTitle}
+                        </Text>
+                      </Group>
+                      <Group justify="flex-end" mt="lg" gap="5px">
+                        {board.bages?.map((bage) => (
+                          <Badge color={bage.color} size="sm">
+                            {bage.title}
+                          </Badge>
+                        ))}
+                      </Group>
+                      <Group justify="flex-end" mt="xs" gap="5px">
+                        <Tooltip label="Tasks" position="bottom">
+                          <Badge color="gray">{`10 / 20`}</Badge>
+                        </Tooltip>
+                        <Tooltip label="Progress" position="bottom">
+                          <Badge color="gray">{`50%`}</Badge>
+                        </Tooltip>
+                      </Group>
+                    </Card>
+                  ))}
                 </SimpleGrid>
               </Flex>
 
-              <Flex direction="column" gap="7px" w="100%" my="sm">
-                <Group
-                  className={styles.WorkSpace}
-                  justify="space-between"
-                  my="7px"
-                >
-                  <Group>
-                    <Avatar
-                      src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
-                      radius="xl"
-                    />
-                    <Text fw={500} size="lg">
-                      React Projects
-                    </Text>
-                  </Group>
-
-                  <Group gap="5px">
+              {ArrayWorkSpaces.map((workspace, index) => (
+                <Flex direction="column" gap="7px" w="100%" my="sm" key={index}>
+                  <Group
+                    className={styles.WorkSpace}
+                    justify="space-between"
+                    my="7px"
+                  >
                     <Group>
-                      <ModalWorkspaceBoard
-                        openModal={openModalWorkspaceBoard}
-                        updateOpenModal={setModalWorkspaceBoard}
+                      <Avatar
+                        src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
+                        radius="xl"
                       />
-                      <ActionIcon
-                        variant="default"
-                        color="gray"
-                        size="36px"
-                        onClick={() => setModalWorkspaceBoard(true)}
-                      >
-                        <IconPlus size="20px" />
-                      </ActionIcon>
+                      <Text fw={500} size="lg">
+                        {workspace.title}
+                      </Text>
                     </Group>
 
-                    <Group>
-                      <Button
-                        variant="default"
-                        color="gray"
-                        leftSection={<IconUsers size="20px" />}
-                        onClick={() => setModalWorkspaceUsers(true)}
-                      >
-                        Участники
-                      </Button>
-                    </Group>
+                    <Group gap="5px">
+                      <Group>
+                        <ModalWorkspaceBoard
+                          openModal={openModalWorkspaceBoard}
+                          updateOpenModal={setModalWorkspaceBoard}
+                        />
+                        <ActionIcon
+                          variant="default"
+                          color="gray"
+                          size="36px"
+                          onClick={() => setModalWorkspaceBoard(true)}
+                        >
+                          <IconPlus size="20px" />
+                        </ActionIcon>
+                      </Group>
 
-                    <Group>
-                      <Button
-                        variant="default"
-                        color="gray"
-                        leftSection={<IconSettings size="20px" />}
-                        onClick={() => setModalWorkspaceSetting(true)}
-                      >
-                        Настройки
-                      </Button>
+                      <Group>
+                        <Button
+                          variant="default"
+                          color="gray"
+                          leftSection={<IconUsers size="20px" />}
+                          onClick={() => setModalWorkspaceUsers(true)}
+                        >
+                          Участники
+                        </Button>
+                      </Group>
+
+                      <Group>
+                        <Button
+                          variant="default"
+                          color="gray"
+                          leftSection={<IconSettings size="20px" />}
+                          onClick={() => setModalWorkspaceSetting(true)}
+                        >
+                          Настройки
+                        </Button>
+                      </Group>
                     </Group>
                   </Group>
-                </Group>
 
-                <SimpleGrid
-                  cols={{ base: 1, sm: 2, lg: 5 }}
-                  spacing={{ base: 10, sm: "sm" }}
-                  verticalSpacing={{ base: "md", sm: "xl" }}
-                >
-                  {ItemsCards}
-                </SimpleGrid>
-
-                <Center className={styles.Paggination} w="100%">
-                  <Pagination
-                    total={cardData.length}
-                    value={activePage}
-                    onChange={setPage}
-                    size="sm"
-                    radius="xl"
-                    withEdges
+                  <WorkspacePagination
+                    title={workspace.title}
+                    boards={workspace.boards}
                   />
-                </Center>
-              </Flex>
+                </Flex>
+              ))}
             </ScrollArea>
           </Flex>
         </Flex>
