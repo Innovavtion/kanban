@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { ArrayLastBoards, ArrayWorkSpaces } from "../api/boards.api";
 
+import WorkspaceBoard from "./WorkspaceBoard/workspaceBoard";
 import WorkspacePagination from "./WorkspacePagination/workspacePagination";
 
 import { Header } from "@/widgets/header";
@@ -22,7 +23,6 @@ import {
   Divider,
   Flex,
   Group,
-  Image,
   ScrollArea,
   SimpleGrid,
   Text,
@@ -67,10 +67,12 @@ export function Boards() {
             openModal={openModalWorkspaceUsers}
             updateOpenModal={setModalWorkspaceUsers}
           />
+
           <ModalWorkspaceSetting
             openModal={openModalWorkspaceSetting}
             updateOpenModal={setModalWorkspaceSetting}
           />
+
           <ModalWorkspaceCreate
             openModal={openModalCreateWorkspace}
             updateOpenModal={setModalCreateWorkspace}
@@ -89,6 +91,7 @@ export function Boards() {
             >
               Доски
             </Button>
+
             <Button variant="default" h="50px" leftSection={<IconTemplate />}>
               Шаблоны
             </Button>
@@ -97,6 +100,7 @@ export function Boards() {
 
             <Group justify="space-between" mb="sm">
               <Text fw={500}>Рабочие пространства</Text>
+
               <ActionIcon
                 variant="default"
                 style={{ border: "none", background: "none" }}
@@ -167,6 +171,7 @@ export function Boards() {
                           <Group justify="flex-start" my="sm">
                             <Text fw={500}> {board.title} </Text>
                           </Group>
+
                           <Group justify="flex-start" gap="5px">
                             {board.bages?.map((bage) => (
                               <Badge color={bage.color} size="sm">
@@ -174,6 +179,7 @@ export function Boards() {
                               </Badge>
                             ))}
                           </Group>
+
                           <Group justify="flex-start" mt="xs" gap="5px">
                             <Tooltip label="Tasks" position="bottom">
                               <Badge color="gray">{`10 / 20`}</Badge>
@@ -208,52 +214,19 @@ export function Boards() {
                     Недавно просмотренное
                   </Text>
                 </Group>
+
                 <SimpleGrid
                   cols={{ base: 1, sm: 2, lg: 5 }}
                   spacing={{ base: 10, sm: "sm" }}
                   verticalSpacing={{ base: "md", sm: "xl" }}
                 >
                   {ArrayLastBoards.map((board) => (
-                    <Card
-                      shadow="sm"
-                      padding="lg"
-                      radius="md"
-                      withBorder
-                      component="a"
-                      href="/board"
-                    >
-                      <Card.Section>
-                        <Image
-                          src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
-                          height={155}
-                          alt="Norway"
-                        />
-                      </Card.Section>
-
-                      <Group justify="flex-start" mt="md">
-                        <Text fw={500}>{board.title}</Text>
-                      </Group>
-                      <Group justify="flex-start">
-                        <Text c="dimmed" fw={500} size="11.5px">
-                          {board.workspaceTitle}
-                        </Text>
-                      </Group>
-                      <Group justify="flex-end" mt="lg" gap="5px">
-                        {board.bages?.map((bage) => (
-                          <Badge color={bage.color} size="sm">
-                            {bage.title}
-                          </Badge>
-                        ))}
-                      </Group>
-                      <Group justify="flex-end" mt="xs" gap="5px">
-                        <Tooltip label="Tasks" position="bottom">
-                          <Badge color="gray">{`10 / 20`}</Badge>
-                        </Tooltip>
-                        <Tooltip label="Progress" position="bottom">
-                          <Badge color="gray">{`50%`}</Badge>
-                        </Tooltip>
-                      </Group>
-                    </Card>
+                    <WorkspaceBoard
+                      title={board.title}
+                      image={board.image}
+                      workspaceTitle={board.workspaceTitle}
+                      bages={board.bages}
+                    />
                   ))}
                 </SimpleGrid>
               </Flex>
@@ -270,6 +243,7 @@ export function Boards() {
                         src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-9.png"
                         radius="xl"
                       />
+
                       <Text fw={500} size="lg">
                         {workspace.title}
                       </Text>
@@ -281,6 +255,7 @@ export function Boards() {
                           openModal={openModalWorkspaceBoard}
                           updateOpenModal={setModalWorkspaceBoard}
                         />
+
                         <ActionIcon
                           variant="default"
                           color="gray"

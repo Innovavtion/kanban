@@ -9,6 +9,7 @@ export type WorkSpace = {
 
 export type Boards = {
   title: string;
+  image?: string;
   workspaceTitle?: string;
   bages?: Array<Badge>;
 };

@@ -26,60 +26,7 @@ import {
 import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
-
-const ArrayListWrapper = [
-  {
-    nameListWrapper: "Нужно сделать",
-    tasks: [
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-    ],
-  },
-  {
-    nameListWrapper: "В процессе",
-    tasks: [{ text: "Текущая задач" }, { text: "Текущая задач" }],
-  },
-  {
-    nameListWrapper: "В процессе",
-    tasks: [{ text: "Текущая задач" }],
-  },
-  {
-    nameListWrapper: "В процессе",
-    tasks: [
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-    ],
-  },
-  {
-    nameListWrapper: "В процессе",
-    tasks: [
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-      { text: "Текущая задач" },
-    ],
-  },
-  {
-    nameListWrapper: "Готово",
-    tasks: [
-      {
-        text: "Текущая задач, которую выполнили",
-      },
-    ],
-  },
-];
+import { ArrayListWrapper } from "../api/board.api";
 
 export function Board() {
   const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
@@ -178,7 +125,7 @@ export function Board() {
                 wrap="initial"
                 align="self-start"
               >
-                {ArrayListWrapper.map((item, index) => (
+                {ArrayListWrapper.map((list, index) => (
                   <Card
                     key={index}
                     miw="275px"
@@ -187,7 +134,7 @@ export function Board() {
                     radius="lg"
                   >
                     <Group justify="space-between">
-                      <Text fw={500}>{item.nameListWrapper}</Text>
+                      <Text fw={500}>{list.title}</Text>
                       <MenuList />
                     </Group>
 
@@ -202,7 +149,7 @@ export function Board() {
                         type="always"
                       >
                         <Box mah="calc(100vh - 235px)">
-                          {item.tasks?.map((task, index) => (
+                          {list.tasks?.map((task, index) => (
                             <Card
                               key={index}
                               shadow="sm"
