@@ -56,6 +56,7 @@ export function SignUp() {
               key={form.key("firstName")}
               {...form.getInputProps("firstName")}
             />
+
             <TextInput
               label="Last Name"
               placeholder="last name"
@@ -63,6 +64,7 @@ export function SignUp() {
               {...form.getInputProps("lastName")}
             />
           </Group>
+
           <TextInput
             label="Email"
             placeholder="your@email.com"
@@ -70,6 +72,7 @@ export function SignUp() {
             {...form.getInputProps("email")}
             leftSection={<IconAt size={16} />}
           />
+
           <PasswordInput
             label="Password"
             placeholder="password"
@@ -77,6 +80,7 @@ export function SignUp() {
             {...form.getInputProps("password")}
             leftSection={<IconLock size={16} />}
           />
+
           <PasswordInput
             label="Confirm Password"
             placeholder="confirm password"
@@ -84,15 +88,19 @@ export function SignUp() {
             {...form.getInputProps("confirmPassword")}
             leftSection={<IconLock size={16} />}
           />
+
           <Group justify="space-between" mt="md">
             <Link className={styles.Link} to="/signin">
               <Text size="sm" c="blue">
                 You have an account?
               </Text>
             </Link>
+
             <Button type="submit">Signup</Button>
           </Group>
+
           <Divider my="lg" label="OR" labelPosition="center" />
+
           <Group justify="space-between" grow>
             <Button
               leftSection={<IconBrandGoogleFilled size={21} />}
@@ -101,6 +109,7 @@ export function SignUp() {
             >
               Google
             </Button>
+
             <Button
               leftSection={<IconBrandYandex size={23} />}
               variant="subtle"

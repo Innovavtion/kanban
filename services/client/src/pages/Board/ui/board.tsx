@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { ArrayListWrapper } from "../api/board.api";
+
 import { Header } from "@/widgets/header";
 
 import MenuList from "@/shared/ui/MenuList";
@@ -26,7 +28,6 @@ import {
 import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
-import { ArrayListWrapper } from "../api/board.api";
 
 export function Board() {
   const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
@@ -80,20 +81,24 @@ export function Board() {
                       size="35px"
                       bd="none"
                     />
+
                     <Avatar
                       src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-7.png"
                       radius="xl"
                       size="35px"
                       bd="none"
                     />
+
                     <Avatar size="35px" bd="none">
                       +3
                     </Avatar>
                   </Avatar.Group>
+
                   <ModalChangeVisibility
                     openModal={openModalChangeVisibility}
                     updateOpenModal={setModalChangeVisibility}
                   />
+
                   <Button
                     variant="default"
                     leftSection={<IconUsersPlus />}
@@ -101,9 +106,11 @@ export function Board() {
                   >
                     Поделиться
                   </Button>
+
                   <MenuChangeVisibilityBoard />
                   <MenuBoard />
                 </Group>
+
                 <Group hiddenFrom="sm" gap="7px">
                   <MenuBoard />
                 </Group>
@@ -174,6 +181,7 @@ export function Board() {
                                   </ActionIcon>
                                 </Flex>
                               </Card.Section>
+
                               <Group justify="flex-start" mt="10px" gap="3px">
                                 <Badge color="orange" size="xs">
                                   JavaScript
@@ -182,6 +190,7 @@ export function Board() {
                                   React
                                 </Badge>
                               </Group>
+
                               <Flex mt="7.57px" gap={7.57} align="flex-start">
                                 <Checkbox
                                   radius="xl"

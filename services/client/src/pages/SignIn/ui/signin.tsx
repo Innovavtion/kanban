@@ -49,6 +49,7 @@ export function SignIn() {
             {...form.getInputProps("email")}
             leftSection={<IconAt size={16} />}
           />
+
           <PasswordInput
             label="Password"
             placeholder="password"
@@ -56,6 +57,7 @@ export function SignIn() {
             {...form.getInputProps("password")}
             leftSection={<IconLock size={16} />}
           />
+
           <Group justify="space-between" mt="md">
             <Link className={styles.Link} to="/signup">
               <Text size="sm" c="blue">
@@ -64,7 +66,9 @@ export function SignIn() {
             </Link>
             <Button type="submit">Signin</Button>
           </Group>
+
           <Divider my="lg" label="OR" labelPosition="center" />
+
           <Group justify="space-between" grow>
             <Button
               leftSection={<IconBrandGoogleFilled size={21} />}
