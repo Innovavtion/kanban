@@ -48,6 +48,7 @@ export function SignUp() {
     <Center className={styles.Center}>
       <Fieldset legend="Signup" className={styles.Form}>
         <Space h="md" />
+
         <form onSubmit={form.onSubmit((values) => console.log(values))}>
           <Group justify="space-between" grow>
             <TextInput
@@ -98,27 +99,27 @@ export function SignUp() {
 
             <Button type="submit">Signup</Button>
           </Group>
-
-          <Divider my="lg" label="OR" labelPosition="center" />
-
-          <Group justify="space-between" grow>
-            <Button
-              leftSection={<IconBrandGoogleFilled size={21} />}
-              variant="subtle"
-              c="blue"
-            >
-              Google
-            </Button>
-
-            <Button
-              leftSection={<IconBrandYandex size={23} />}
-              variant="subtle"
-              c="blue"
-            >
-              Yandex
-            </Button>
-          </Group>
         </form>
+
+        <Divider my="lg" label="OR" labelPosition="center" />
+
+        <Group justify="space-between" grow>
+          <Button
+            leftSection={<IconBrandGoogleFilled size={21} />}
+            variant="subtle"
+            c="blue"
+          >
+            Google
+          </Button>
+
+          <Button
+            leftSection={<IconBrandYandex size={23} />}
+            variant="subtle"
+            c="blue"
+          >
+            Yandex
+          </Button>
+        </Group>
       </Fieldset>
     </Center>
   );

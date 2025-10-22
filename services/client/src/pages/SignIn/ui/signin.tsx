@@ -41,6 +41,7 @@ export function SignIn() {
     <Center className={styles.Center}>
       <Fieldset legend="Signin" radius="md" className={styles.Form}>
         <Space h="md" />
+
         <form onSubmit={form.onSubmit((values) => console.log(values))}>
           <TextInput
             label="Email"
@@ -64,28 +65,30 @@ export function SignIn() {
                 Don't have an account?
               </Text>
             </Link>
+
             <Button type="submit">Signin</Button>
           </Group>
-
-          <Divider my="lg" label="OR" labelPosition="center" />
-
-          <Group justify="space-between" grow>
-            <Button
-              leftSection={<IconBrandGoogleFilled size={21} />}
-              variant="subtle"
-              c="blue"
-            >
-              Google
-            </Button>
-            <Button
-              leftSection={<IconBrandYandex size={23} />}
-              variant="subtle"
-              c="blue"
-            >
-              Yandex
-            </Button>
-          </Group>
         </form>
+
+        <Divider my="lg" label="OR" labelPosition="center" />
+
+        <Group justify="space-between" grow>
+          <Button
+            leftSection={<IconBrandGoogleFilled size={21} />}
+            variant="subtle"
+            c="blue"
+          >
+            Google
+          </Button>
+
+          <Button
+            leftSection={<IconBrandYandex size={23} />}
+            variant="subtle"
+            c="blue"
+          >
+            Yandex
+          </Button>
+        </Group>
       </Fieldset>
     </Center>
   );
