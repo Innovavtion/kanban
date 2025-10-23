@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import ComboxUserParcipant from "./ComboxUserParcipant";
+import ComboxUserParcipant from "@/shared/ui/ComboxUserParcipant";
 
 import {
   Avatar,

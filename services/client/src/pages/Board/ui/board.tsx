@@ -4,10 +4,10 @@ import { ArrayListWrapper } from "../api/board.api";
 
 import { Header } from "@/widgets/header";
 
-import MenuList from "@/shared/ui/MenuList";
-import MenuBoard from "@/shared/ui/MenuBoard";
-import MenuChangeVisibilityBoard from "@/shared/ui/MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "@/shared/ui/ModalChangeVisibility";
+import MenuList from "./MenuList/MenuList";
+import MenuBoard from "./MenuBoard/MenuBoard";
+import MenuChangeVisibilityBoard from "./MenuBoard/MenuChangeVisibilityBoard/MenuChangeVisibilityBoard";
+import ModalChangeVisibility from "./MenuBoard/ModalChangeVisibility/ModalChangeVisibility";
 
 import {
   ActionIcon,

@@ -1,10 +1,11 @@
 import { useState } from "react";
 
-import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "./ModalChangeVisibility";
-import ModalChangeBackgrounds from "./ModalChangeBackgrounds";
-import ModalBoardArchive from "./ModalBoardArchive";
-import ModalAboutBoard from "./ModalAboutBoard";
+import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard/MenuChangeVisibilityBoard";
+
+import ModalChangeVisibility from "./ModalChangeVisibility/ModalChangeVisibility";
+import ModalChangeBackgrounds from "./ModalChangeBackgrounds/ModalChangeBackgrounds";
+import ModalBoardArchive from "./ModalArchiveBoard/ModalBoardArchive";
+import ModalAboutBoard from "./ModalAboutBoard/ModalAboutBoard";
 
 import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
 
