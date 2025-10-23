@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import ComboxChangeVisibility from "./ComboxChangeVisibility";
+import ComboxChangeVisibility from "@/shared/ui/ComboxChangeVisibility";
 
 import {
   AspectRatio,

@@ -2,15 +2,15 @@ import { useState } from "react";
 
 import { ArrayLastBoards, ArrayWorkSpaces } from "../api/boards.api";
 
-import WorkspaceBoard from "./WorkspaceBoard/workspaceBoard";
-import WorkspacePagination from "./WorkspacePagination/workspacePagination";
+import WorkspaceBoard from "./WorkspaceBoard/WorkspaceBoard";
+import WorkspacePagination from "./WorkspacePagination/WorkspacePagination";
+
+import ModalWorkspaceBoard from "./ModalWorkspaceBoard/ModalWorkspaceBoard";
+import ModalWorkspaceCreate from "./ModalWorkspaceCreate/ModalWorkspaceCreate";
+import ModalWorkspaceSetting from "./ModalWorkspaceSetting/ModalWorkspaceSetting";
+import ModalWorkspaceUsers from "./ModalWorkspaceUsers/ModalWorkspaceUsers";
 
 import { Header } from "@/widgets/header";
-
-import ModalWorkspaceSetting from "@/shared/ui/ModalWorkspaceSetting";
-import ModalWorkspaceUsers from "@/shared/ui/ModalWorkspaceUsers";
-import ModalWorkspaceBoard from "@/shared/ui/ModalWorkspaceBoard";
-import ModalWorkspaceCreate from "@/shared/ui/ModalWorkspaceCreate";
 
 import {
   Accordion,
