@@ -1,4 +1,4 @@
-import MenuUserAvatar from "@/shared/ui/MenuUserAvatar";
+import MenuUserAvatar from "./MenuUserAvatar/MenuUserAvatar";
 
 import { Button, Group, Text } from "@mantine/core";
 

@@ -10,7 +10,7 @@ import ModalWorkspaceCreate from "./ModalWorkspaceCreate/ModalWorkspaceCreate";
 import ModalWorkspaceSetting from "./ModalWorkspaceSetting/ModalWorkspaceSetting";
 import ModalWorkspaceUsers from "./ModalWorkspaceUsers/ModalWorkspaceUsers";
 
-import { Header } from "@/widgets/header";
+import { Header } from "@/widgets/Header";
 
 import {
   Accordion,

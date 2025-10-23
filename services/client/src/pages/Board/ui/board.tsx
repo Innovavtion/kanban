@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { ArrayListWrapper } from "../api/board.api";
 
-import { Header } from "@/widgets/header";
+import { Header } from "@/widgets/Header";
 
 import MenuList from "./MenuList/MenuList";
 import MenuBoard from "./MenuBoard/MenuBoard";

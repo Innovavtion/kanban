@@ -1,6 +1,6 @@
 import { forwardRef, useState } from "react";
 
-import ModalUserSettings from "./ModalUserSettings";
+import ModalUserSettings from "./ModalUserSettings/ModalUserSettings";
 
 import { useFullscreen } from "@mantine/hooks";
 
