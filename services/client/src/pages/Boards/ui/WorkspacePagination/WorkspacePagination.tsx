@@ -13,6 +13,7 @@ import { useState } from "react";
 import { WorkSpace } from "../../model/boards.types";
 
 import styles from "../boards.module.css";
+import { Link } from "react-router";
 
 function chunk<T>(size: number, array: T[]): T[][] {
   if (!array.length) {
@@ -32,47 +33,49 @@ export default function WorkspacePagination(arrayWorkspace: WorkSpace) {
 
   const Boards = chunkData(arrayWorkspace.boards)[activePage - 1].map(
     (board, index) => (
-      <Card
-        shadow="sm"
-        padding="lg"
-        radius="md"
-        withBorder
-        component="a"
-        href="/board"
-        key={index}
-      >
-        <Card.Section>
-          <Image
-            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
-            height={155}
-            alt="Norway"
-          />
-        </Card.Section>
+      <Link to="/board" style={{ textDecoration: "none" }}>
+        <Card
+          shadow="sm"
+          padding="lg"
+          radius="md"
+          withBorder
+          component="a"
+          href="/board"
+          key={index}
+        >
+          <Card.Section>
+            <Image
+              src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"
+              height={155}
+              alt="Norway"
+            />
+          </Card.Section>
 
-        <Group justify="flex-start" mt="md">
-          <Text fw={500}>{board.title}</Text>
-        </Group>
-        <Group justify="flex-start">
-          <Text c="dimmed" fw={500} size="11.5px">
-            {arrayWorkspace.title}
-          </Text>
-        </Group>
-        <Group justify="flex-end" mt="lg" gap="5px">
-          {board.bages?.map((bage) => (
-            <Badge color={bage.color} size="sm">
-              {bage.title}
-            </Badge>
-          ))}
-        </Group>
-        <Group justify="flex-end" mt="xs" gap="5px">
-          <Tooltip label="Tasks" position="bottom">
-            <Badge color="gray">{`10 / 20`}</Badge>
-          </Tooltip>
-          <Tooltip label="Progress" position="bottom">
-            <Badge color="gray">{`50%`}</Badge>
-          </Tooltip>
-        </Group>
-      </Card>
+          <Group justify="flex-start" mt="md">
+            <Text fw={500}>{board.title}</Text>
+          </Group>
+          <Group justify="flex-start">
+            <Text c="dimmed" fw={500} size="11.5px">
+              {arrayWorkspace.title}
+            </Text>
+          </Group>
+          <Group justify="flex-end" mt="lg" gap="5px">
+            {board.bages?.map((bage) => (
+              <Badge color={bage.color} size="sm">
+                {bage.title}
+              </Badge>
+            ))}
+          </Group>
+          <Group justify="flex-end" mt="xs" gap="5px">
+            <Tooltip label="Tasks" position="bottom">
+              <Badge color="gray">{`10 / 20`}</Badge>
+            </Tooltip>
+            <Tooltip label="Progress" position="bottom">
+              <Badge color="gray">{`50%`}</Badge>
+            </Tooltip>
+          </Group>
+        </Card>
+      </Link>
     )
   );
 

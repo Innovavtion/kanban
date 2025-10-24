@@ -40,6 +40,7 @@ import {
 } from "@tabler/icons-react";
 
 import styles from "./boards.module.css";
+import { Link } from "react-router";
 
 export function Boards() {
   const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
@@ -159,36 +160,32 @@ export function Boards() {
 
                     {workspace.boards.map((board) => (
                       <Accordion.Panel>
-                        <Card
-                          shadow="sm"
-                          radius="md"
-                          component="a"
-                          href="/board"
-                          withBorder
-                        >
-                          <Card.Section></Card.Section>
+                        <Link to="/board" style={{ textDecoration: "none" }}>
+                          <Card shadow="sm" radius="md" withBorder>
+                            <Card.Section></Card.Section>
 
-                          <Group justify="flex-start" my="sm">
-                            <Text fw={500}> {board.title} </Text>
-                          </Group>
+                            <Group justify="flex-start" my="sm">
+                              <Text fw={500}> {board.title} </Text>
+                            </Group>
 
-                          <Group justify="flex-start" gap="5px">
-                            {board.bages?.map((bage) => (
-                              <Badge color={bage.color} size="sm">
-                                {bage.title}
-                              </Badge>
-                            ))}
-                          </Group>
+                            <Group justify="flex-start" gap="5px">
+                              {board.bages?.map((bage) => (
+                                <Badge color={bage.color} size="sm">
+                                  {bage.title}
+                                </Badge>
+                              ))}
+                            </Group>
 
-                          <Group justify="flex-start" mt="xs" gap="5px">
-                            <Tooltip label="Tasks" position="bottom">
-                              <Badge color="gray">{`10 / 20`}</Badge>
-                            </Tooltip>
-                            <Tooltip label="Progress" position="bottom">
-                              <Badge color="gray">{`50%`}</Badge>
-                            </Tooltip>
-                          </Group>
-                        </Card>
+                            <Group justify="flex-start" mt="xs" gap="5px">
+                              <Tooltip label="Tasks" position="bottom">
+                                <Badge color="gray">{`10 / 20`}</Badge>
+                              </Tooltip>
+                              <Tooltip label="Progress" position="bottom">
+                                <Badge color="gray">{`50%`}</Badge>
+                              </Tooltip>
+                            </Group>
+                          </Card>
+                        </Link>
                       </Accordion.Panel>
                     ))}
                   </Accordion.Item>
