@@ -28,9 +28,27 @@ import {
 import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
+import { BoardLists } from "../model/board.types";
 
 export function Board() {
+  const [dataListWrapper, setDataListWrapper] =
+    useState<BoardLists[]>(ArrayListWrapper);
   const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
+
+  function addDataListWrapper() {
+    setDataListWrapper([
+      ...dataListWrapper,
+      { title: "Новый список", tasks: [] },
+    ]);
+  }
+
+  function addCardDataListWrapper(index: number) {
+    const data = dataListWrapper;
+
+    data[index].tasks.push({ text: "Задача" });
+
+    setDataListWrapper([...data]);
+  }
 
   return (
     <AppShell
@@ -132,9 +150,9 @@ export function Board() {
                 wrap="initial"
                 align="self-start"
               >
-                {ArrayListWrapper.map((list, index) => (
+                {dataListWrapper.map((list, indexDataList) => (
                   <Card
-                    key={index}
+                    key={indexDataList}
                     miw="275px"
                     maw="275px"
                     shadow="sm"
@@ -210,6 +228,7 @@ export function Board() {
                       leftSection={<IconPlus />}
                       mt="7px"
                       radius="md"
+                      onClick={() => addCardDataListWrapper(indexDataList)}
                     >
                       Создать карточку
                     </Button>
@@ -221,6 +240,7 @@ export function Board() {
                   maw="275px"
                   leftSection={<IconPlus />}
                   radius="md"
+                  onClick={() => addDataListWrapper()}
                 >
                   Добавить еще одну колонку
                 </Button>
