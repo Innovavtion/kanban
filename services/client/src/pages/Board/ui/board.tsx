@@ -1,8 +1,10 @@
 import { useState } from "react";
 
+import { BoardLists } from "../model/board.types";
+
 import { ArrayListWrapper } from "../api/board.api";
 
-import { Header } from "@/widgets/Header";
+import { Header } from "@/widgets/header";
 
 import MenuList from "./MenuList/MenuList";
 import MenuBoard from "./MenuBoard/MenuBoard";
@@ -28,7 +30,6 @@ import {
 import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
-import { BoardLists } from "../model/board.types";
 
 export function Board() {
   const [dataListWrapper, setDataListWrapper] =

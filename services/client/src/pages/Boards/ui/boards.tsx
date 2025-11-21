@@ -2,6 +2,10 @@ import { useState } from "react";
 
 import { ArrayLastBoards, ArrayWorkSpaces } from "../api/boards.api";
 
+import { Header } from "@/widgets/header";
+
+import { Link } from "react-router";
+
 import WorkspaceBoard from "./WorkspaceBoard/WorkspaceBoard";
 import WorkspacePagination from "./WorkspacePagination/WorkspacePagination";
 
@@ -9,8 +13,6 @@ import ModalWorkspaceBoard from "./ModalWorkspaceBoard/ModalWorkspaceBoard";
 import ModalWorkspaceCreate from "./ModalWorkspaceCreate/ModalWorkspaceCreate";
 import ModalWorkspaceSetting from "./ModalWorkspaceSetting/ModalWorkspaceSetting";
 import ModalWorkspaceUsers from "./ModalWorkspaceUsers/ModalWorkspaceUsers";
-
-import { Header } from "@/widgets/Header";
 
 import {
   Accordion,
@@ -40,7 +42,6 @@ import {
 } from "@tabler/icons-react";
 
 import styles from "./boards.module.css";
-import { Link } from "react-router";
 
 export function Boards() {
   const [openModalWorkspaceSetting, setModalWorkspaceSetting] = useState(false);
