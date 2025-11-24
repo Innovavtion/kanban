@@ -6,6 +6,7 @@ import ModalChangeVisibility from "./ModalChangeVisibility/ModalChangeVisibility
 import ModalChangeBackgrounds from "./ModalChangeBackgrounds/ModalChangeBackgrounds";
 import ModalBoardArchive from "./ModalArchiveBoard/ModalBoardArchive";
 import ModalAboutBoard from "./ModalAboutBoard/ModalAboutBoard";
+import MenuCopyBoard from "./ModalCopyBoard/ModalCopyBoard";
 
 import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
 
@@ -13,11 +14,12 @@ import {
   IconDots,
   IconPhoto,
   IconTrash,
-  IconCopy,
   IconArchive,
   IconUsersPlus,
   IconInfoCircle,
+  IconCopy,
 } from "@tabler/icons-react";
+import ModalCopyBoard from "./ModalCopyBoard/ModalCopyBoard";
 
 export default function MenuBoard() {
   const [opened, setOpened] = useState(false);
@@ -27,6 +29,7 @@ export default function MenuBoard() {
   const [openModalBoardArchive, setModalBoardArchive] = useState(false);
   const [openModalChangeBackgrounds, setModalChangeBackgrounds] =
     useState(false);
+  const [openModalCopyBoard, setModalCopyBoard] = useState(false);
 
   return (
     <>
@@ -45,6 +48,10 @@ export default function MenuBoard() {
       <ModalBoardArchive
         openModal={openModalBoardArchive}
         updateOpenModal={setModalBoardArchive}
+      />
+      <ModalCopyBoard
+        openModal={openModalCopyBoard}
+        updateOpenModal={setModalCopyBoard}
       />
       <Menu
         position="bottom-end"
@@ -112,7 +119,10 @@ export default function MenuBoard() {
 
           <Divider />
 
-          <Menu.Item leftSection={<IconCopy size={14} />}>
+          <Menu.Item
+            leftSection={<IconCopy size={14} />}
+            onClick={() => setModalCopyBoard(true)}
+          >
             Копировать доску
           </Menu.Item>
           <Menu.Item color="red" leftSection={<IconTrash size={14} />}>
