@@ -6,7 +6,6 @@ import ModalChangeVisibility from "./ModalChangeVisibility/ModalChangeVisibility
 import ModalChangeBackgrounds from "./ModalChangeBackgrounds/ModalChangeBackgrounds";
 import ModalBoardArchive from "./ModalArchiveBoard/ModalBoardArchive";
 import ModalAboutBoard from "./ModalAboutBoard/ModalAboutBoard";
-import MenuCopyBoard from "./ModalCopyBoard/ModalCopyBoard";
 
 import { Menu, ActionIcon, Divider, Avatar, Flex } from "@mantine/core";
 
@@ -20,6 +19,7 @@ import {
   IconCopy,
 } from "@tabler/icons-react";
 import ModalCopyBoard from "./ModalCopyBoard/ModalCopyBoard";
+import ModalDeleteBoard from "./ModalDeleteBoard/ModalDeleteBoard";
 
 export default function MenuBoard() {
   const [opened, setOpened] = useState(false);
@@ -30,6 +30,7 @@ export default function MenuBoard() {
   const [openModalChangeBackgrounds, setModalChangeBackgrounds] =
     useState(false);
   const [openModalCopyBoard, setModalCopyBoard] = useState(false);
+  const [openModalDeleteBoard, setModalDeleteBoard] = useState(false);
 
   return (
     <>
@@ -52,6 +53,10 @@ export default function MenuBoard() {
       <ModalCopyBoard
         openModal={openModalCopyBoard}
         updateOpenModal={setModalCopyBoard}
+      />
+      <ModalDeleteBoard
+        openModal={openModalDeleteBoard}
+        updateOpenModal={setModalDeleteBoard}
       />
       <Menu
         position="bottom-end"
@@ -125,7 +130,11 @@ export default function MenuBoard() {
           >
             Копировать доску
           </Menu.Item>
-          <Menu.Item color="red" leftSection={<IconTrash size={14} />}>
+          <Menu.Item
+            color="red"
+            leftSection={<IconTrash size={14} />}
+            onClick={() => setModalDeleteBoard(true)}
+          >
             Удалить доску
           </Menu.Item>
         </Menu.Dropdown>
