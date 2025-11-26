@@ -6,13 +6,13 @@
     "module": "ESNext",
     "skipLibCheck": true,
 
-    // alias
+    // Алиас (Alias)
     "baseUrl": "src",
     "paths": {
       "@/*": ["./*"],
     },
 
-    /* Bundler mode */
+    // Bundler mode
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
@@ -20,7 +20,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
+    // Linting
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
