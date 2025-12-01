@@ -11,7 +11,7 @@ import {
 
 import { IconChevronDown } from "@tabler/icons-react";
 
-const groceries = ["Администратор", "Участник", "Покинуть доску"];
+const roles = ["Администратор", "Участник"];
 
 export default function ComboxUserParcipant() {
   const combobox = useCombobox({
@@ -27,7 +27,7 @@ export default function ComboxUserParcipant() {
 
   const [value, setValue] = useState<string | null>("Администратор");
 
-  const options = groceries.map((item) => (
+  const options = roles.map((item) => (
     <Combobox.Option value={item} key={item} active={item === value}>
       <Group>
         {item === value && <CheckIcon size={12} />}
