@@ -129,7 +129,7 @@ export const WorkspacesRelations = relations(
     }),
     boards: many(WorkspaceBoardsTable),
     participants: many(WorkspaceParticipantsTable),
-  }),
+  })
 );
 
 export const WorkspaceParticipantsRelations = relations(
@@ -143,7 +143,7 @@ export const WorkspaceParticipantsRelations = relations(
       fields: [WorkspaceParticipantsTable.participant_id],
       references: [UsersTable.id],
     }),
-  }),
+  })
 );
 
 export const BoardsRelations = relations(
@@ -155,7 +155,7 @@ export const BoardsRelations = relations(
     }),
     lists: many(BoardListsTable),
     bages: many(BoardBadgesTable),
-  }),
+  })
 );
 
 export const BoardBadgesRelations = relations(BoardBadgesTable, ({ one }) => ({
