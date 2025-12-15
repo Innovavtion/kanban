@@ -14,21 +14,22 @@ const pool = new Pool({
 const db = drizzle(pool);
 
 export default async function UsersSeed() {
-  const admin = {
-    name: "Admin",
-    age: 30,
-    email: "admin@mail.ru",
+  const user = {
+    first_name: "Nikita",
+    last_name: "Dev",
+    email: "user@mail.ru",
   };
 
-  const uniqueLogin = faker.helpers.uniqueArray(faker.person.firstName, 100);
+  const uniqueFN = faker.helpers.uniqueArray(faker.person.firstName, 100);
+  const uniqueLN = faker.helpers.uniqueArray(faker.person.lastName, 100);
   const uniqueEmail = faker.helpers.uniqueArray(faker.internet.email, 100);
 
-  await db.insert(UsersTable).values(admin);
+  await db.insert(UsersTable).values(user);
 
   for (let i = 0; i < 100; i++) {
     await db.insert(UsersTable).values({
-      name: uniqueLogin[i],
-      age: 20,
+      first_name: uniqueFN[i],
+      last_name: uniqueLN[i],
       email: uniqueEmail[i],
     });
   }
