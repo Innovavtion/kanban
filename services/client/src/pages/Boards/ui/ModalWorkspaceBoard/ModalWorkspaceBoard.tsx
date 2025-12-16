@@ -77,6 +77,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
           <Box
             bg="gray"
@@ -84,6 +85,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
           <Box
             bg="blue"
@@ -91,6 +93,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
           <Box
             bg="green"
@@ -98,6 +101,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
           <Box
             bg="red"
@@ -105,6 +109,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
           <Box
             bg="pink"
@@ -112,6 +117,7 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
             w="100%"
             h="45px"
             style={{ borderRadius: "10px" }}
+            bd="1px solid gray"
           />
         </SimpleGrid>
         <Text mt="15px" size="sm" fw={500}>

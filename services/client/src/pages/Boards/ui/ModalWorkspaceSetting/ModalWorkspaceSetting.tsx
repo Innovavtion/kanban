@@ -52,6 +52,10 @@ const ModalWorkspaceSetting = memo((props: ModalProps) => {
           </Flex>
         </Flex>
       </Group>
+      <Text size="sm" mt="10px">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </Text>
       <Flex mt="10px">
         <Text size="md" fw="600">
           Видимость рабочего пространства
@@ -110,6 +114,9 @@ const ModalWorkspaceSetting = memo((props: ModalProps) => {
           </Menu.Item>
         </Menu.Dropdown>
       </Menu>
+      <Flex direction="column" mt="25px">
+        <Button variant="default">Сохранить</Button>
+      </Flex>
     </Modal>
   );
 });
