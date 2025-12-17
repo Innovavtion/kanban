@@ -7,6 +7,7 @@ import { ArrayListWrapper } from "../api/board.api";
 import { Header } from "@/widgets/header";
 
 import MenuList from "./MenuList/MenuList";
+import MenuTask from "./MenuTask/MenuTask";
 import MenuBoard from "./MenuBoard/MenuBoard";
 import MenuChangeVisibilityBoard from "./MenuBoard/MenuChangeVisibilityBoard/MenuChangeVisibilityBoard";
 import ModalChangeVisibility from "./MenuBoard/ModalChangeVisibility/ModalChangeVisibility";
@@ -27,7 +28,7 @@ import {
   Text,
 } from "@mantine/core";
 
-import { IconEdit, IconPlus, IconUsersPlus } from "@tabler/icons-react";
+import { IconPlus, IconUsersPlus } from "@tabler/icons-react";
 
 import styles from "./board.module.css";
 
@@ -196,7 +197,7 @@ export function Board() {
                                     radius="xl"
                                     color="white"
                                   >
-                                    <IconEdit size="15.5px" />
+                                    <MenuTask />
                                   </ActionIcon>
                                 </Flex>
                               </Card.Section>
