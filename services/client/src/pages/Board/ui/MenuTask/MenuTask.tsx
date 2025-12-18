@@ -1,11 +1,13 @@
 import { ActionIcon, Flex, Text, Menu } from "@mantine/core";
+
+import MenuCover from "./MenuCover/MenuCover";
+import MenuBadge from "./MenuBadge/MenuBadge";
+
 import {
   IconArchive,
-  IconBoxAlignTop,
   IconCopy,
   IconCreditCard,
   IconEdit,
-  IconTag,
 } from "@tabler/icons-react";
 
 export default function MenuTask() {
@@ -22,37 +24,23 @@ export default function MenuTask() {
           <Flex direction="column">
             <Flex>
               <IconCreditCard size="20px" />
-              <Text size="sm" ml="5px" fw={500}>
+              <Text size="sm" ml="5px">
                 Открыть карточку
               </Text>
             </Flex>
           </Flex>
         </Menu.Item>
         <Menu.Item>
-          <Flex direction="column">
-            <Flex>
-              <IconTag size="20px" />
-              <Text size="sm" ml="5px" fw={500}>
-                Изменить метки
-              </Text>
-            </Flex>
-          </Flex>
+          <MenuCover />
         </Menu.Item>
         <Menu.Item>
-          <Flex direction="column">
-            <Flex>
-              <IconBoxAlignTop size="20px" />
-              <Text size="sm" ml="5px" fw={500}>
-                Сменить обложку
-              </Text>
-            </Flex>
-          </Flex>
+          <MenuBadge />
         </Menu.Item>
         <Menu.Item>
           <Flex direction="column">
             <Flex>
               <IconCopy size="20px" />
-              <Text size="sm" ml="5px" fw={500}>
+              <Text size="sm" ml="5px">
                 Копировать карточку
               </Text>
             </Flex>
@@ -62,7 +50,7 @@ export default function MenuTask() {
           <Flex direction="column">
             <Flex>
               <IconArchive size="20px" />
-              <Text size="sm" ml="5px" fw={500}>
+              <Text size="sm" ml="5px">
                 Архивировать
               </Text>
             </Flex>
