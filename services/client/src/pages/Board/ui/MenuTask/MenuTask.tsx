@@ -1,7 +1,10 @@
+import { useState } from "react";
+
 import { ActionIcon, Flex, Text, Menu } from "@mantine/core";
 
 import MenuCover from "./MenuCover/MenuCover";
 import MenuBadge from "./MenuBadge/MenuBadge";
+import ModalTask from "./ModalTask/ModalTask";
 
 import {
   IconArchive,
@@ -11,52 +14,57 @@ import {
 } from "@tabler/icons-react";
 
 export default function MenuTask() {
+  const [openModalTask, setModalTask] = useState(false);
+
   return (
-    <Menu position="right-start" offset={3.5}>
-      <Menu.Target>
-        <ActionIcon variant="default" size="36px">
-          <IconEdit size="15.5px" />
-        </ActionIcon>
-      </Menu.Target>
-      <Menu.Dropdown maw="250px">
-        <Menu.Label>Card</Menu.Label>
-        <Menu.Item>
-          <Flex direction="column">
-            <Flex>
-              <IconCreditCard size="20px" />
-              <Text size="sm" ml="5px">
-                Открыть карточку
-              </Text>
+    <>
+      <ModalTask openModal={openModalTask} updateOpenModal={setModalTask} />
+      <Menu position="right-start" offset={3.5}>
+        <Menu.Target>
+          <ActionIcon variant="default" size="36px">
+            <IconEdit size="15.5px" />
+          </ActionIcon>
+        </Menu.Target>
+        <Menu.Dropdown maw="250px">
+          <Menu.Label>Card</Menu.Label>
+          <Menu.Item onClick={() => setModalTask(true)}>
+            <Flex direction="column">
+              <Flex>
+                <IconCreditCard size="20px" />
+                <Text size="sm" ml="5px">
+                  Открыть карточку
+                </Text>
+              </Flex>
             </Flex>
-          </Flex>
-        </Menu.Item>
-        <Menu.Item>
-          <MenuCover />
-        </Menu.Item>
-        <Menu.Item>
-          <MenuBadge />
-        </Menu.Item>
-        <Menu.Item>
-          <Flex direction="column">
-            <Flex>
-              <IconCopy size="20px" />
-              <Text size="sm" ml="5px">
-                Копировать карточку
-              </Text>
+          </Menu.Item>
+          <Menu.Item>
+            <MenuCover />
+          </Menu.Item>
+          <Menu.Item>
+            <MenuBadge />
+          </Menu.Item>
+          <Menu.Item>
+            <Flex direction="column">
+              <Flex>
+                <IconCopy size="20px" />
+                <Text size="sm" ml="5px">
+                  Копировать карточку
+                </Text>
+              </Flex>
             </Flex>
-          </Flex>
-        </Menu.Item>
-        <Menu.Item>
-          <Flex direction="column">
-            <Flex>
-              <IconArchive size="20px" />
-              <Text size="sm" ml="5px">
-                Архивировать
-              </Text>
+          </Menu.Item>
+          <Menu.Item>
+            <Flex direction="column">
+              <Flex>
+                <IconArchive size="20px" />
+                <Text size="sm" ml="5px">
+                  Архивировать
+                </Text>
+              </Flex>
             </Flex>
-          </Flex>
-        </Menu.Item>
-      </Menu.Dropdown>
-    </Menu>
+          </Menu.Item>
+        </Menu.Dropdown>
+      </Menu>
+    </>
   );
 }
