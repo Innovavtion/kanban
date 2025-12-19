@@ -1,9 +1,9 @@
 import { memo } from "react";
 
-import { Button, Checkbox, Flex, Input, Modal } from "@mantine/core";
-
 import ComboxChangeVisibility from "./ComboxChangeVisibility/ComboxChangeVisibility";
 import ComboxWorkspace from "./ComboxWorkspace/ComboxWorkspace";
+
+import { Button, Checkbox, Flex, Input, Modal } from "@mantine/core";
 
 interface ModalProps {
   openModal: boolean;

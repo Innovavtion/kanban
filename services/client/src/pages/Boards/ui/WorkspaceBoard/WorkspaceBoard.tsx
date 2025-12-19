@@ -1,5 +1,7 @@
 import { Badge, Card, Group, Image, Text, Tooltip } from "@mantine/core";
+
 import { Boards } from "../../model/boards.types";
+
 import { Link } from "react-router";
 
 export default function WorkspaceBoard(board: Boards) {

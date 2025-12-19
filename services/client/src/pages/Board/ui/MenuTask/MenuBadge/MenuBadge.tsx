@@ -1,5 +1,7 @@
 import { useState, memo } from "react";
 
+import { useClickOutside } from "@mantine/hooks";
+
 import {
   ActionIcon,
   Box,
@@ -9,8 +11,6 @@ import {
   Group,
   Text,
 } from "@mantine/core";
-
-import { useClickOutside } from "@mantine/hooks";
 
 import { IconEdit, IconTag, IconX } from "@tabler/icons-react";
 

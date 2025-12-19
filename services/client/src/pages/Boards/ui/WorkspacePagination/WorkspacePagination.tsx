@@ -1,3 +1,9 @@
+import { useState } from "react";
+
+import { Link } from "react-router";
+
+import { WorkSpace } from "../../model/boards.types";
+
 import {
   Badge,
   Card,
@@ -9,11 +15,8 @@ import {
   Text,
   Tooltip,
 } from "@mantine/core";
-import { useState } from "react";
-import { WorkSpace } from "../../model/boards.types";
 
 import styles from "../boards.module.css";
-import { Link } from "react-router";
 
 function chunk<T>(size: number, array: T[]): T[][] {
   if (!array.length) {

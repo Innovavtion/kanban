@@ -4,7 +4,6 @@ import {
   IconDots,
   IconHexagonPlus,
   IconCopy,
-  IconDragDrop,
   IconColorFilter,
   IconArchive,
   IconTrash,
@@ -20,22 +19,19 @@ export default function MenuBoard() {
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>List</Menu.Label>
-        <Menu.Item leftSection={<IconHexagonPlus size={14} />}>
+        <Menu.Item leftSection={<IconHexagonPlus size={20} />}>
           Добавить карточку
         </Menu.Item>
-        <Menu.Item leftSection={<IconCopy size={14} />}>
-          Копирование списка
-        </Menu.Item>
-        <Menu.Item leftSection={<IconDragDrop size={14} />}>
-          Перемещение списка
-        </Menu.Item>
-        <Menu.Item leftSection={<IconColorFilter size={14} />}>
+        <Menu.Item leftSection={<IconColorFilter size={20} />}>
           Изменить цвет списка
         </Menu.Item>
-        <Menu.Item leftSection={<IconArchive size={14} />}>
+        <Menu.Item leftSection={<IconCopy size={20} />}>
+          Копирование списка
+        </Menu.Item>
+        <Menu.Item leftSection={<IconArchive size={20} />}>
           Архивировать список
         </Menu.Item>
-        <Menu.Item color="red" leftSection={<IconTrash size={14} />}>
+        <Menu.Item color="red" leftSection={<IconTrash size={20} />}>
           Удалить список
         </Menu.Item>
       </Menu.Dropdown>

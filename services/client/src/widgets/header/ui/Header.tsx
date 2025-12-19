@@ -1,6 +1,6 @@
-import MenuUserAvatar from "./MenuUserAvatar/MenuUserAvatar";
-
 import { Link } from "react-router";
+
+import MenuUserAvatar from "./MenuUserAvatar/MenuUserAvatar";
 
 import { Button, Group, Text } from "@mantine/core";
 

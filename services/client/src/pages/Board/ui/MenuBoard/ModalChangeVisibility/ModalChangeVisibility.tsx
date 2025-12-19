@@ -12,6 +12,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
+
 import { IconCheck, IconX } from "@tabler/icons-react";
 
 interface ModalProps {
@@ -38,11 +39,11 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
         </Flex>
         <Tabs defaultValue="parcipant">
           <Tabs.List grow>
-            <Tabs.Tab value="parcipant">Участник доски</Tabs.Tab>
-            <Tabs.Tab value="accession">Запросы на присоединение</Tabs.Tab>
+            <Tabs.Tab value="parcipant">Участник</Tabs.Tab>
+            <Tabs.Tab value="accession">Запросы</Tabs.Tab>
           </Tabs.List>
 
-          <Tabs.Panel value="parcipant">
+          <Tabs.Panel value="parcipant" pt="5px">
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">
@@ -87,7 +88,7 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
             </Group>
           </Tabs.Panel>
 
-          <Tabs.Panel value="accession">
+          <Tabs.Panel value="accession" pt="5px">
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">

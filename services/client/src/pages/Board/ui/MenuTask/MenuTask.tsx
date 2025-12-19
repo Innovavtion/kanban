@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import { ActionIcon, Flex, Text, Menu } from "@mantine/core";
-
 import MenuCover from "./MenuCover/MenuCover";
 import MenuBadge from "./MenuBadge/MenuBadge";
 import ModalTask from "./ModalTask/ModalTask";
+
+import { ActionIcon, Flex, Text, Menu } from "@mantine/core";
 
 import {
   IconArchive,
@@ -59,6 +59,16 @@ export default function MenuTask() {
                 <IconArchive size="20px" />
                 <Text size="sm" ml="5px">
                   Архивировать
+                </Text>
+              </Flex>
+            </Flex>
+          </Menu.Item>
+          <Menu.Item color="red">
+            <Flex direction="column">
+              <Flex>
+                <IconArchive size="20px" />
+                <Text size="sm" ml="5px">
+                  Удалить
                 </Text>
               </Flex>
             </Flex>
