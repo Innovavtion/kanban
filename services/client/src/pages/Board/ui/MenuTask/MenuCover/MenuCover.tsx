@@ -16,7 +16,7 @@ const MenuCover = memo(() => {
         <Box display="flex">
           <Flex>
             <IconBoxAlignTop size="20px" />
-            <Text size="sm" ml="5px" mr="10px">
+            <Text size="sm" ml="10px" mr="10px">
               Сменить обложку
             </Text>
             <IconX
@@ -36,7 +36,7 @@ const MenuCover = memo(() => {
           }}
         >
           <IconBoxAlignTop size="20px" />
-          <Text size="sm" ml="5px">
+          <Text size="sm" ml="10px">
             Сменить обложку
           </Text>
         </Box>

@@ -47,7 +47,7 @@ const ModalWorkspaceUsers = memo((props: ModalProps) => {
           </Tabs.List>
 
           <Tabs.Panel value="parcipant">
-            <TextInput placeholder="Имя пользователя" mt="7px" />
+            <TextInput placeholder="Имя пользователя" mt="15px" />
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">
@@ -93,7 +93,7 @@ const ModalWorkspaceUsers = memo((props: ModalProps) => {
           </Tabs.Panel>
 
           <Tabs.Panel value="accession">
-            <TextInput placeholder="Имя пользователя" mt="7px" />
+            <TextInput placeholder="Имя пользователя" mt="15px" />
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">

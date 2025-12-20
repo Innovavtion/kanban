@@ -31,7 +31,7 @@ export default function MenuTask() {
             <Flex direction="column">
               <Flex>
                 <IconCreditCard size="20px" />
-                <Text size="sm" ml="5px">
+                <Text size="sm" ml="10px">
                   Открыть карточку
                 </Text>
               </Flex>
@@ -47,7 +47,7 @@ export default function MenuTask() {
             <Flex direction="column">
               <Flex>
                 <IconCopy size="20px" />
-                <Text size="sm" ml="5px">
+                <Text size="sm" ml="10px">
                   Копировать карточку
                 </Text>
               </Flex>
@@ -57,7 +57,7 @@ export default function MenuTask() {
             <Flex direction="column">
               <Flex>
                 <IconArchive size="20px" />
-                <Text size="sm" ml="5px">
+                <Text size="sm" ml="10px">
                   Архивировать
                 </Text>
               </Flex>
@@ -67,7 +67,7 @@ export default function MenuTask() {
             <Flex direction="column">
               <Flex>
                 <IconArchive size="20px" />
-                <Text size="sm" ml="5px">
+                <Text size="sm" ml="10px">
                   Удалить
                 </Text>
               </Flex>

@@ -1,6 +1,14 @@
 import { memo } from "react";
 
-import { Avatar, Flex, Group, Modal, Text, Textarea } from "@mantine/core";
+import {
+  Avatar,
+  Button,
+  Flex,
+  Group,
+  Modal,
+  Text,
+  Textarea,
+} from "@mantine/core";
 
 import { IconAlignJustified, IconUser } from "@tabler/icons-react";
 
@@ -50,6 +58,9 @@ const ModalAboutBoard = memo((props: ModalProps) => {
           autosize
           placeholder="Расскажите участникам команды, для чего используется эта доска. Будет еще лучше, если вы добавите инструкции по совместной работе."
         />
+        <Button variant="default" mt="15px" w="100%">
+          Сохранить
+        </Button>
       </Flex>
     </Modal>
   );

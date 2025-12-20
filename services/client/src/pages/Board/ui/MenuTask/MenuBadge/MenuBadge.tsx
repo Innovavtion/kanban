@@ -25,7 +25,7 @@ const MenuBadge = memo(() => {
           <Group flex="1" justify="space-between">
             <Box display="flex">
               <IconTag size="20px" />
-              <Text size="sm" ml="5px">
+              <Text size="sm" ml="10px">
                 Изменить метки
               </Text>
             </Box>
@@ -46,7 +46,7 @@ const MenuBadge = memo(() => {
           }}
         >
           <IconTag size="20px" />
-          <Text size="sm" ml="5px">
+          <Text size="sm" ml="10px">
             Изменить метки
           </Text>
         </Box>

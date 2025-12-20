@@ -44,6 +44,7 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
           </Tabs.List>
 
           <Tabs.Panel value="parcipant" pt="5px">
+            <TextInput placeholder="Имя пользователя" mt="15px" />
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">
@@ -89,6 +90,7 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
           </Tabs.Panel>
 
           <Tabs.Panel value="accession" pt="5px">
+            <TextInput placeholder="Имя пользователя" mt="15px" />
             <Group pt="md">
               <Flex direction="row" justify="space-between" w="100%">
                 <Flex gap="15px">
