@@ -14,7 +14,7 @@ interface ModalProps {
   updateOpenModal: (openModal: boolean) => void;
 }
 
-const ModalChangeBackgrounds = memo((props: ModalProps) => {
+const ModalBackgrounds = memo((props: ModalProps) => {
   return (
     <Modal
       opened={props.openModal}
@@ -118,4 +118,4 @@ const ModalChangeBackgrounds = memo((props: ModalProps) => {
   );
 });
 
-export default ModalChangeBackgrounds;
+export default ModalBackgrounds;

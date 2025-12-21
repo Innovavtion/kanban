@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import MenuChangeVisibilityBoard from "./MenuChangeVisibilityBoard/MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "./ModalChangeVisibility/ModalChangeVisibility";
-import ModalChangeBackgrounds from "./ModalChangeBackgrounds/ModalChangeBackgrounds";
+import MenuVisibilityBoard from "./MenuVisibilityBoard/MenuVisibilityBoard";
+import ModalParticipants from "./ModalParticipants/ModalParticipants";
+import ModalBackgrounds from "./ModalBackgrounds/ModalBackgrounds";
 import ModalBoardArchive from "./ModalArchiveBoard/ModalBoardArchive";
 import ModalAboutBoard from "./ModalAboutBoard/ModalAboutBoard";
 import ModalCopyBoard from "./ModalCopyBoard/ModalCopyBoard";
@@ -24,10 +24,9 @@ export default function MenuBoard() {
   const [opened, setOpened] = useState(false);
 
   const [openModalAboutBoard, setModalAboutBoard] = useState(false);
-  const [openModalChangeVisibility, setModalChangeVisibility] = useState(false);
+  const [openModalParticipants, setModalParticipants] = useState(false);
   const [openModalBoardArchive, setModalBoardArchive] = useState(false);
-  const [openModalChangeBackgrounds, setModalChangeBackgrounds] =
-    useState(false);
+  const [openModalBackgrounds, setModalBackgrounds] = useState(false);
   const [openModalCopyBoard, setModalCopyBoard] = useState(false);
   const [openModalDeleteBoard, setModalDeleteBoard] = useState(false);
 
@@ -37,13 +36,13 @@ export default function MenuBoard() {
         openModal={openModalAboutBoard}
         updateOpenModal={setModalAboutBoard}
       />
-      <ModalChangeVisibility
-        openModal={openModalChangeVisibility}
-        updateOpenModal={setModalChangeVisibility}
+      <ModalParticipants
+        openModal={openModalParticipants}
+        updateOpenModal={setModalParticipants}
       />
-      <ModalChangeBackgrounds
-        openModal={openModalChangeBackgrounds}
-        updateOpenModal={setModalChangeBackgrounds}
+      <ModalBackgrounds
+        openModal={openModalBackgrounds}
+        updateOpenModal={setModalBackgrounds}
       />
       <ModalBoardArchive
         openModal={openModalBoardArchive}
@@ -91,7 +90,7 @@ export default function MenuBoard() {
               </Avatar>
             </Avatar.Group>
 
-            <MenuChangeVisibilityBoard />
+            <MenuVisibilityBoard />
           </Flex>
 
           <Divider />
@@ -104,13 +103,13 @@ export default function MenuBoard() {
           </Menu.Item>
           <Menu.Item
             leftSection={<IconUsersPlus size={14} />}
-            onClick={() => setModalChangeVisibility(true)}
+            onClick={() => setModalParticipants(true)}
           >
             Поделиться
           </Menu.Item>
           <Menu.Item
             leftSection={<IconPhoto size={14} />}
-            onClick={() => setModalChangeBackgrounds(true)}
+            onClick={() => setModalBackgrounds(true)}
           >
             Сменить фон
           </Menu.Item>

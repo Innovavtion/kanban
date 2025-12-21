@@ -2,7 +2,7 @@ import { ActionIcon, Flex, Menu, Text } from "@mantine/core";
 
 import { IconLock, IconUsers, IconWorld } from "@tabler/icons-react";
 
-export default function MenuChangeVisibilityBoard() {
+export default function MenuVisibilityBoard() {
   return (
     <Menu position="bottom-end" offset={3.5}>
       <Menu.Target>

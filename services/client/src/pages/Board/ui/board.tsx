@@ -9,8 +9,8 @@ import { Header } from "@/widgets/header";
 import MenuList from "./MenuList/MenuList";
 import MenuTask from "./MenuTask/MenuTask";
 import MenuBoard from "./MenuBoard/MenuBoard";
-import MenuChangeVisibilityBoard from "./MenuBoard/MenuChangeVisibilityBoard/MenuChangeVisibilityBoard";
-import ModalChangeVisibility from "./MenuBoard/ModalChangeVisibility/ModalChangeVisibility";
+import MenuChangeVisibilityBoard from "./MenuBoard/MenuVisibilityBoard/MenuVisibilityBoard";
+import ModalChangeVisibility from "./MenuBoard/ModalParticipants/ModalParticipants";
 
 import {
   ActionIcon,

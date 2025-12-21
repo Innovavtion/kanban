@@ -20,7 +20,7 @@ interface ModalProps {
   updateOpenModal: (openModal: boolean) => void;
 }
 
-const ModalChangeVisibility = memo((props: ModalProps) => {
+const ModalParticipants = memo((props: ModalProps) => {
   return (
     <Modal
       opened={props.openModal}
@@ -124,4 +124,4 @@ const ModalChangeVisibility = memo((props: ModalProps) => {
   );
 });
 
-export default ModalChangeVisibility;
+export default ModalParticipants;
