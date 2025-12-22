@@ -6,13 +6,13 @@ import { Header } from "@/widgets/header";
 
 import { Link } from "react-router";
 
-import WorkspaceBoard from "./WorkspaceBoard/WorkspaceBoard";
-import WorkspacePagination from "./WorkspacePagination/WorkspacePagination";
+import BoardWorkspace from "./BoardWorkspace/BoardWorkspace";
+import PaginationWorkspace from "./PaginationWorkspace/PaginationWorkspace";
 
-import ModalWorkspaceBoard from "./ModalWorkspaceBoard/ModalWorkspaceBoard";
+import ModalBoardCreate from "./ModalBoardCreate/ModalBoardCreate";
 import ModalWorkspaceCreate from "./ModalWorkspaceCreate/ModalWorkspaceCreate";
 import ModalWorkspaceSetting from "./ModalWorkspaceSetting/ModalWorkspaceSetting";
-import ModalWorkspaceUsers from "./ModalWorkspaceUsers/ModalWorkspaceUsers";
+import ModalWorkspaceUsers from "./ModalWorkspaceParticipants/ModalWorkspaceParticipants";
 
 import {
   Accordion,
@@ -219,7 +219,7 @@ export function Boards() {
                   verticalSpacing={{ base: "md", sm: "xl" }}
                 >
                   {ArrayLastBoards.map((board) => (
-                    <WorkspaceBoard
+                    <BoardWorkspace
                       title={board.title}
                       image={board.image}
                       workspaceTitle={board.workspaceTitle}
@@ -249,7 +249,7 @@ export function Boards() {
 
                     <Group gap="5px">
                       <Group>
-                        <ModalWorkspaceBoard
+                        <ModalBoardCreate
                           openModal={openModalWorkspaceBoard}
                           updateOpenModal={setModalWorkspaceBoard}
                         />
@@ -288,7 +288,7 @@ export function Boards() {
                     </Group>
                   </Group>
 
-                  <WorkspacePagination
+                  <PaginationWorkspace
                     title={workspace.title}
                     boards={workspace.boards}
                   />

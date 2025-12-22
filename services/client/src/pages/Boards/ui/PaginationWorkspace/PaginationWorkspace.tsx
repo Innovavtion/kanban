@@ -31,7 +31,7 @@ function chunkData<T>(array: T[]) {
   return chunk(5, array);
 }
 
-export default function WorkspacePagination(arrayWorkspace: WorkSpace) {
+export default function PaginationWorkspace(arrayWorkspace: WorkSpace) {
   const [activePage, setPage] = useState(1);
 
   const Boards = chunkData(arrayWorkspace.boards)[activePage - 1].map(

@@ -18,7 +18,7 @@ interface ModalProps {
   updateOpenModal: (openModal: boolean) => void;
 }
 
-const ModalWorkspaceBoard = memo((props: ModalProps) => {
+const ModalBoardCreate = memo((props: ModalProps) => {
   return (
     <Modal
       opened={props.openModal}
@@ -136,4 +136,4 @@ const ModalWorkspaceBoard = memo((props: ModalProps) => {
   );
 });
 
-export default ModalWorkspaceBoard;
+export default ModalBoardCreate;

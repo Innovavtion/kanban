@@ -20,7 +20,7 @@ interface ModalProps {
   updateOpenModal: (openModal: boolean) => void;
 }
 
-const ModalWorkspaceUsers = memo((props: ModalProps) => {
+const ModalWorkspaceParticipants = memo((props: ModalProps) => {
   return (
     <Modal
       opened={props.openModal}
@@ -127,4 +127,4 @@ const ModalWorkspaceUsers = memo((props: ModalProps) => {
   );
 });
 
-export default ModalWorkspaceUsers;
+export default ModalWorkspaceParticipants;

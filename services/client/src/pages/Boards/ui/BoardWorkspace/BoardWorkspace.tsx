@@ -4,7 +4,7 @@ import { Boards } from "../../model/boards.types";
 
 import { Link } from "react-router";
 
-export default function WorkspaceBoard(board: Boards) {
+export default function BoardWorkspace(board: Boards) {
   return (
     <Link to="/board" style={{ textDecoration: "none" }}>
       <Card shadow="sm" padding="lg" radius="md" withBorder>
