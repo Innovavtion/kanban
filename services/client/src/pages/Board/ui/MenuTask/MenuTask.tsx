@@ -11,6 +11,7 @@ import {
   IconCopy,
   IconCreditCard,
   IconEdit,
+  IconTrash,
 } from "@tabler/icons-react";
 
 export default function MenuTask() {
@@ -66,7 +67,7 @@ export default function MenuTask() {
           <Menu.Item color="red">
             <Flex direction="column">
               <Flex>
-                <IconArchive size="20px" />
+                <IconTrash size="20px" />
                 <Text size="sm" ml="10px">
                   Удалить
                 </Text>

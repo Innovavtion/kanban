@@ -1,10 +1,11 @@
+import MenuCover from "./MenuCover/MenuCover";
+
 import { Menu, ActionIcon } from "@mantine/core";
 
 import {
   IconDots,
   IconHexagonPlus,
   IconCopy,
-  IconColorFilter,
   IconArchive,
   IconTrash,
 } from "@tabler/icons-react";
@@ -22,8 +23,8 @@ export default function MenuBoard() {
         <Menu.Item leftSection={<IconHexagonPlus size={20} />}>
           Добавить карточку
         </Menu.Item>
-        <Menu.Item leftSection={<IconColorFilter size={20} />}>
-          Изменить цвет списка
+        <Menu.Item>
+          <MenuCover />
         </Menu.Item>
         <Menu.Item leftSection={<IconCopy size={20} />}>
           Копирование списка
