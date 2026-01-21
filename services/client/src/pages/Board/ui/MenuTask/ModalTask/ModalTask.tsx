@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import MenuTask from "./MenuTask/MenuTask";
+
 import {
   ActionIcon,
   Box,
@@ -10,7 +12,7 @@ import {
   Text,
 } from "@mantine/core";
 
-import { IconAlignJustified, IconDots, IconX } from "@tabler/icons-react";
+import { IconAlignJustified, IconX } from "@tabler/icons-react";
 
 interface ModalProps {
   openModal: boolean;
@@ -43,9 +45,7 @@ const ModalTask = memo((props: ModalProps) => {
           radius="lg"
         />
         <Flex gap="xs">
-          <ActionIcon variant="subtle" color="white" size="lg" radius="lg">
-            <IconDots size="20px" />
-          </ActionIcon>
+          <MenuTask />
           <ActionIcon
             variant="subtle"
             color="white"
